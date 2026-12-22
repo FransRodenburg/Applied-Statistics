@@ -80,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
 
 
 </head>
@@ -647,7 +647,7 @@ ul.task-list li input[type="checkbox"] {
 (function () {
   function pause(el) {
     if (!el) return;
-    el.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+    el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
       try {
         f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
       } catch (e) {}

@@ -82,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
 
 
 </head>
@@ -450,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
 <li>The <a href="binomial-distribution.html"><span class="text-1f78b4"><i class="fas fa-dice-three"></i></span> binomial distribution</a> <small>(ratios, proportions, binary data)</small></li>
 </ul>
 <p>The video below introduces these and provides some intuition.</p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/jdfG7rKPVNk" title="Video introducing the normal, Poisson and binomial distributions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube-nocookie.com/embed/jdfG7rKPVNk" title="Video introducing the normal, Poisson and binomial distributions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 <p><small><a href="https://youtu.be/jdfG7rKPVNk" target="_blank" rel="noreferrer noopener"><span class="text-red"><i class="fa-brands fa-youtube" aria-label="youtube"></i></span> Open video in a new tab</a></small></p>
 <p>There are many other useful probability distributions which we will learn about as we progress, but these three form the starting point for many analyses.</p>
 <p>The last chapter in this section introduces <a href="hypothesis-testing.html"><span class="text-1f78b4"><i class="fas fa-dice-four"></i></span> hypothesis testing</a>.</p>
@@ -652,7 +652,7 @@ ul.task-list li input[type="checkbox"] {
 (function () {
   function pause(el) {
     if (!el) return;
-    el.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+    el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
       try {
         f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
       } catch (e) {}

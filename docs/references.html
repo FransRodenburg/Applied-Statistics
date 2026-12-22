@@ -98,7 +98,7 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
 
 
 </head>
@@ -789,6 +789,12 @@ Posch and M. A. Proschan, <span>“Unplanned adaptations before breaking
 the blind,”</span> <em>Statistics in Medicine</em>, vol. 31, no. 30, pp.
 4146–4153, 2012, doi: <a href="https://doi.org/10.1002/sim.5361">10.1002/sim.5361</a>.</div>
 </div>
+<div id="ref-kass1995" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[52] </div><div class="csl-right-inline">R.
+E. Kass and A. E. Raftery, <span>“Bayes factors,”</span> <em>Journal of
+the American Statistical Association</em>, vol. 90, no. 430, pp.
+773–795, 1995, doi: <a href="https://doi.org/10.1080/01621459.1995.10476572">10.1080/01621459.1995.10476572</a>.</div>
+</div>
 </div>
 
 
@@ -967,7 +973,7 @@ the blind,”</span> <em>Statistics in Medicine</em>, vol. 31, no. 30, pp.
 (function () {
   function pause(el) {
     if (!el) return;
-    el.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+    el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
       try {
         f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
       } catch (e) {}

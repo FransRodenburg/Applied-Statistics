@@ -135,10 +135,10 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -509,7 +509,7 @@ window.Quarto = {
   <li><a href="#after-fitting" id="toc-after-fitting" class="nav-link" data-scroll-target="#after-fitting">Changing the model after fitting</a></li>
   </ul></li>
   <li><a href="#comparing-models" id="toc-comparing-models" class="nav-link" data-scroll-target="#comparing-models"><span class="header-section-number">6.3</span> Measures for comparing models</a></li>
-  <li><a href="#sec-data-driven" id="toc-sec-data-driven" class="nav-link" data-scroll-target="#sec-data-driven"><span class="header-section-number">6.4</span> What data-driven selection does to <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and estimates</a></li>
+  <li><a href="#sec-data-driven" id="toc-sec-data-driven" class="nav-link" data-scroll-target="#sec-data-driven"><span class="header-section-number">6.4</span> Effect of data-driven selection on <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> &amp; estimates</a></li>
   <li><a href="#sample-size" id="toc-sample-size" class="nav-link" data-scroll-target="#sample-size"><span class="header-section-number">6.5</span> Parameters vs.&nbsp;sample size</a></li>
   <li><a href="#quiz" id="toc-quiz" class="nav-link" data-scroll-target="#quiz">Quiz</a></li>
   </ul>
@@ -564,11 +564,11 @@ window.Quarto = {
 <p>To the extent possible, the primary outcome, model and any hypotheses should be <strong>chosen in advance</strong>, based on expert knowledge. Some fields even require <a href="https://www.cos.io/initiatives/prereg" target="_blank" rel="noreferrer noopener">preregistration</a>.</p>
 <div class="checklist">
 <ul>
-<li><span class="ok">✓</span> Choosing a flexible model from the start (e.g., negative binomial instead of Poisson; a spline instead of a linear effect), or making it <em>more</em> flexible when diagnostics reveal a problem you did not foresee, such as a curved relationship.</li>
-<li><span class="ok">✓</span> Reducing dimensions without using the outcome, for example with <a href="https://en.wikipedia.org/wiki/Principal_component_analysis" target="_blank" rel="noreferrer noopener">PCA</a> on the explanatory variables.</li>
+<li><span class="ok">✓</span> Choosing a flexible model from the start, or making it <em>more</em> flexible when diagnostics reveal a problem you did not foresee, such as a curved relationship.</li>
+<li><span class="ok">✓</span> Reducing dimensions without using the outcome (e.g., <a href="https://en.wikipedia.org/wiki/Principal_component_analysis" target="_blank" rel="noreferrer noopener">PCA</a> on the explanatory variables).</li>
 <li><span class="ok">✓</span> Comparing models when the choice of model <em>is</em> the answer to a planned question.<br><small><span class="text-grey">(e.g., a model with and without interaction, or competing hypotheses compared by AIC <span class="citation" data-cites="burnham2002"><a href="references.html#ref-burnham2002" role="doc-biblioref">[3]</a></span>)</span></small></li>
-<li><span class="no">✗</span> Using a simpler or less robust analysis because a check found nothing (e.g., a Poisson model after a non-significant test for overdispersion) <span class="citation" data-cites="rasch2011 zimmerman2004"><a href="references.html#ref-rasch2011" role="doc-biblioref">[4]</a>, <a href="references.html#ref-zimmerman2004" role="doc-biblioref">[5]</a></span>.</li>
-<li><span class="no">✗</span> Adding or dropping terms by their <span class="text-nowrap"><span class="math inline">\(p\)</span>-values,</span> adjusted <span class="text-nowrap"><span class="math inline">\(R^2\)</span>,</span> AIC, BIC or another measure of fit (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</li>
+<li><span class="no">✗</span> Adding or removing terms based on <span class="text-nowrap"><span class="math inline">\(p\)</span>-values,</span> (adjusted) <span class="text-nowrap"><span class="math inline">\(R^2\)</span>,</span> AIC, BIC, etc. (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</li>
+<li><span class="no">✗</span> Using a simpler or less robust analysis after a check found nothing <span class="citation" data-cites="rasch2011 zimmerman2004"><a href="references.html#ref-rasch2011" role="doc-biblioref">[4]</a>, <a href="references.html#ref-zimmerman2004" role="doc-biblioref">[5]</a></span>.<br><small><span class="text-grey">(e.g., a Poisson model after a non-significant overdispersion test)</span></small></li>
 </ul>
 </div>
 <div class="block-label">
@@ -585,20 +585,20 @@ window.Quarto = {
 <ul>
 <li>How are 20 biomarkers for sepsis related to each other?</li>
 <li>What adaptations to drought are typical of plants growing in dunes?</li>
-<li>Do some bird species respond more strongly to urban noise than others? <small><span class="text-grey">(<em>After</em> concluding that birds respond significantly to urban noise)</span></small></li>
+<li>Do some bird species respond more strongly to urban noise than others?<br><small><span class="text-grey">(As an unplanned follow-up, after concluding birds respond to urban noise)</span></small></li>
 </ul>
 <div class="block-label">
 <p>Model selection:</p>
 </div>
-<p>Any method is acceptable, including choosing variables based on the <a href="#comparing-models">measures for comparing models</a> later in this chapter. However, some methods are less stable than others. With stepwise selection, which adds or removes one variable at a time, a slightly different sample often leads to a different set of variables, especially when the variables are <a href="#sample-size">correlated</a> <span class="citation" data-cites="heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a></span>. Treat selected variables as a ‘plausible set’ at best.</p>
+<p>Any method is acceptable, including choosing variables based on the <a href="#comparing-models">measures for comparing models</a> later in this chapter. However, some methods are less stable than others. With stepwise regression (adding/removing one variable at a time), a slightly different sample often leads to a different set of variables, especially when the variables are <a href="#sample-size">correlated</a> <span class="citation" data-cites="heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a></span>. Treat selected variables as a ‘plausible set’ at best.</p>
 <div class="block-label">
 <p>Reporting:</p>
 </div>
-<p>Report everything you tried, and clearly indicate—<strong>including in the abstract</strong>—that the study is exploratory in nature. The same data cannot be used to generate and test the same hypothesis (i.e., moving the goalpost after kicking the ball).</p>
+<p>Report everything tried, and clearly indicate—<strong>including in the abstract</strong>—that the study is exploratory in nature. An exploratory study cannot confirm observed patterns, only mark them as candidates for followup research.</p>
 <div class="checklist">
 <ul>
 <li><span class="ok">✓</span> Presenting the findings as hypotheses for a follow-up study.</li>
-<li><span class="no">✗</span> Disguising an exploratory study as confirmational.<br><small><span class="text-grey">(e.g., “We found a significant effect of A and B, but not of C.”)</span></small></li>
+<li><span class="no">✗</span> Disguising an exploratory study as confirmatory.<br><small><span class="text-grey">(e.g., “the results show C is better than D,” after trying many combinations)</span></small></li>
 </ul>
 </div>
 </div>
@@ -619,7 +619,7 @@ window.Quarto = {
 <p>Predictive modeling uses a holdout set, or cross-validation, to report performance on unseen observations. Model selection is fine for predictive modeling, as long as you <strong>include any model selection in the training procedure</strong>. Additionally, model selection can itself <a href="#sample-size">overfit</a>, because the more models you compare, the more likely the best one partly fits noise in the data used to choose it <span class="citation" data-cites="cawley2010"><a href="references.html#ref-cawley2010" role="doc-biblioref">[8]</a></span>.</p>
 <div class="checklist">
 <ul>
-<li><span class="ok">✓</span> Including any variable that improves the predictions, as estimated by cross-validation or approximated by AIC <span class="citation" data-cites="stone1977"><a href="references.html#ref-stone1977" role="doc-biblioref">[9]</a></span>.</li>
+<li><span class="ok">✓</span> Including variables that improve predictive performance, as estimated by cross-validation or approximated by AIC <span class="citation" data-cites="stone1977"><a href="references.html#ref-stone1977" role="doc-biblioref">[9]</a></span>.</li>
 <li><span class="no">✗</span> Using all data (before splitting) to scale or select variables, or any other form of <a href="https://en.wikipedia.org/wiki/Leakage_(machine_learning)" target="_blank" rel="noreferrer noopener">data leakage</a>.</li>
 <li><span class="no">✗</span> Using the same held-out data to choose the model <em>and</em> report its predictive performance. <br><small><span class="text-grey">(That requires a separate test set, or <em>nested</em> cross-validation.)</span></small></li>
 </ul>
@@ -634,9 +634,9 @@ window.Quarto = {
 </div>
 <p>A study can have several goals. For example, in clinical science, it is not uncommon to have a primary outcome with a planned, preregistered analysis, and subgroup analyses with looser rules, because these are considered exploratory. The most important takeaways:</p>
 <ol type="1">
-<li>Be transparent: Report every choice in the analysis, including what you tried and did not keep.</li>
-<li>Decide the goal before the analysis. It determines which choices are allowed, and a model that is ‘best’ for one goal can be inferior, or even wrong, for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>.</li>
-<li>Data used to choose a model cannot also be used to test it, whether by its <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> or by its predictive performance.</li>
+<li>Decide the goal in advance. Valid choices for one goal can invalidate results for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>.</li>
+<li>Report every choice made during analysis, including what was tried but ultimately not used.</li>
+<li>Do not reuse data for model selection <em>and</em> testing coefficients (too small <span class="text-nowrap"><span class="math inline">\(p\)</span>-values)</span> or estimating predictive performance (too optimistic).</li>
 </ol>
 </section>
 <section id="in-advance" class="level2" data-number="6.2">
@@ -644,7 +644,7 @@ window.Quarto = {
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore goal-off" aria-hidden="true">Exploration</span> <span class="goal goal-predict goal-off" aria-hidden="true">Prediction</span></p>
 </div>
-<p>Standard <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and confidence intervals assume that the analysis was fixed before seeing the data <span class="citation" data-cites="ich1998"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a></span>. Choices that <em>do not</em> use the outcome are generally safe, as they cannot bias the analysis toward significance. A choice that does use the outcome, such as a change after the <a href="#after-diagnostics">diagnostics</a>, should not depend on the estimate of interest <span class="citation" data-cites="ich1998 posch2012"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a>, <a href="references.html#ref-posch2012" role="doc-biblioref">[11]</a></span>, and should err on the side of caution. This section explains how to make such choices, and <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a> what happens otherwise.</p>
+<p>Standard <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and confidence intervals assume that the analysis was fixed before seeing the data <span class="citation" data-cites="ich1998"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a></span>. In practice, what matters is not when a choice is made but <em>what information</em> it uses. Choices that <em>do not</em> use the outcome cannot bias the analysis toward significance and are therefore generally safe. Choices that do use the outcome, including changes <a href="#after-fitting">after fitting</a>, are only acceptable if they do not depend on the estimate of interest <span class="citation" data-cites="ich1998 posch2012"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a>, <a href="references.html#ref-posch2012" role="doc-biblioref">[11]</a></span>. This section explains how to make such choices correctly, and <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a> what happens otherwise.</p>
 <section id="which-variables" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="which-variables">Which variables to include</h3>
 <p>Whether a variable belongs in the model depends on how it is related to the explanatory variable of interest <span class="text-nowrap">(<span class="math inline">\(\boldsymbol{X}\)</span>)</span> and to the outcome <span class="text-nowrap">(<span class="math inline">\(\boldsymbol{Y}\)</span>).</span> A directed acyclic graph (DAG) shows this as a diagram with an arrow from each cause to its effect. <small><span class="text-grey">(<em>Acyclic</em> means the graph never forms a loop.)</span></small></p>
@@ -843,21 +843,21 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 </div>
 </section>
 </section>
-<section id="comparing-models" class="level2" data-number="6.3">
+<section id="comparing-models" class="level2 page-columns page-full" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="comparing-models"><span class="header-section-number">6.3</span> Measures for comparing models</h2>
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict">Prediction</span></p>
 </div>
-<p>For inference, use these measures only to answer a <a href="#planned-comparisons">planned comparison</a>.</p>
-<p>The measures below weigh how well a model fits, measured by <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>,</span> against how many parameters it has. <span class="math inline">\(\mathcal{L}\)</span> is the likelihood: the probability of the observed data under the fitted model. The better a model fits, the lower <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>.</span></p>
-<p>If one model contains all terms of the other, they can be compared with a likelihood ratio test, a general form of the <a href="./categorical-variables.html#dummy-k">omnibus test</a>. It tests whether the extra parameters of the larger model are all zero.</p>
+<p>This section shows three measures, each for a different question. A likelihood ratio test shows whether there is evidence that extra terms have an effect. AIC (Akaike information criterion) estimates how well a model predicts new observations. BIC (Bayesian information criterion) favors the simplest model that still explains the data well. Because their questions differ, the measures can disagree. Choose the one that fits your question before comparing the models. For inference, use these measures only to answer a <a href="#planned-comparisons">planned comparison</a>.</p>
+<p>All three weigh how well a model fits, measured by <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>,</span> against how many parameters it has. <span class="math inline">\(\mathcal{L}\)</span> is the likelihood: the probability of the observed data under the fitted model. The better a model fits, the lower <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>.</span></p>
+<p>If one model contains all terms of the other, the smaller model is said to be ‘nested’ in the larger model. The larger model then always fits at least as well, even if its extra terms have no effect. A likelihood ratio test determines whether it fits significantly better.</p>
 <div class="block-label">
 <p>Mathematical formula:</p>
 </div>
 <p><span class="math display">\[\begin{align}
 \text{LR} &amp;= -2 \log \mathcal{L}_0 - (-2 \log \mathcal{L}_1)
 \end{align}\]</span></p>
-<p>where <span class="math inline">\(\mathcal{L}_0\)</span> is the likelihood of the smaller model (<code>m0</code> in the code) and <span class="math inline">\(\mathcal{L}_1\)</span> that of the larger (<code>m1</code>). The <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> comes from a <span class="text-nowrap"><span class="math inline">\(\chi^2\)</span>-distribution</span> with as many degrees of freedom as the larger model has extra parameters. With one extra parameter, <span class="math inline">\(p &lt; 0.05\)</span> if <span class="math inline">\(-2 \log \mathcal{L}\)</span> decreases by more than <span class="text-nowrap"><span class="math inline">\(3.84\)</span>.</span></p>
+<p>where <span class="math inline">\(\mathcal{L}_0\)</span> is the likelihood of the smaller model (<code>m0</code> in the code) and <span class="math inline">\(\mathcal{L}_1\)</span> that of the larger (<code>m1</code>). The <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> comes from a <span class="text-nowrap"><span class="math inline">\(\chi^2\)</span>-distribution</span> with as many degrees of freedom as the larger model has extra parameters.</p>
 <div class="lang-main">
 <div class="block-label">
 <p>Code:</p>
@@ -882,61 +882,230 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 </div>
 </div>
 </div>
-<p>Two common measures for model selection are AIC (Akaike information criterion) and BIC (Bayesian information criterion). Lower values are better.</p>
-<div class="block-label">
-<p>Mathematical formula:</p>
+<div class="example callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p><span class="math display">\[\begin{align}
-\text{AIC} &amp;= -2 \log \mathcal{L} + 2k \\
-\text{BIC} &amp;= -2 \log \mathcal{L} + k \log n
-\end{align}\]</span></p>
-<p>where <span class="math inline">\(k\)</span> is the number of estimated parameters (the coefficients, plus, for example, the dispersion parameter of a negative binomial model), <span class="math inline">\(n\)</span> the number of observations, and <span class="math inline">\(\log\)</span> the natural logarithm.</p>
-<p>AIC prefers the larger of two models if <span class="math inline">\(-2 \log \mathcal{L}\)</span> decreases by more than <span class="math inline">\(2\)</span> per extra parameter, BIC if it decreases by more than <span class="text-nowrap"><span class="math inline">\(\log n\)</span>.</span> From 8 observations on, BIC is therefore stricter. AIC approximates how well a model predicts new observations, as estimated by leave-one-out cross-validation <span class="citation" data-cites="stone1977"><a href="references.html#ref-stone1977" role="doc-biblioref">[9]</a></span>. BIC is preferred when the goal is parsimony (finding as simple a model as possible that explains well).</p>
-<div class="lang-main">
-<div class="block-label">
-<p>Code:</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Example
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A trial compares two asthma medicines (A and B) with a placebo. The outcome is the number of asthma attacks in the following year, counted for 180 patients. One of the planned questions is whether the effect of treatment differs between men and women. With three treatments (placebo, A, B), no single row of the regression table answers this question. Instead, we can compare a model with and without interaction:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
 <div class="tab-content" data-group="r-python">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m0, m1)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(m0, m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"MASS"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(attacks <span class="sc">~</span> medicine <span class="sc">+</span> sex, data)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(attacks <span class="sc">~</span> medicine <span class="sc">*</span> sex, data)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(m0, m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Likelihood ratio tests of Negative Binomial Models
+
+Response: attacks
+           Model theta Resid. df    2 x log-lik.   Test    df LR stat. Pr(Chi)
+1 medicine + sex 4.532       176          -840.2                              
+2 medicine * sex 5.117       174          -831.6 1 vs 2     2    8.634 0.01334</code></pre>
+</div>
 </div>
 </div>
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m0.aic, m1.aic)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m0.bic, m1.bic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>m0 <span class="op">=</span> smf.negativebinomial(<span class="st">"attacks ~ medicine + sex"</span>, data).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> smf.negativebinomial(<span class="st">"attacks ~ medicine * sex"</span>, data).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>LR <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (m1.llf <span class="op">-</span> m0.llf)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> m1.df_model <span class="op">-</span> m0.df_model</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(LR, df, stats.chi2.sf(LR, df))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>8.634360565031557 2.0 0.013337438378738166</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<p><small><span class="text-grey"><code>m0</code> and <code>m1</code> stand for any two models of the same outcome, fitted to the same observations. Unlike the likelihood ratio test, AIC and BIC do not require one model to contain the other.</span></small></p>
+<p>The interaction lowers <span class="math inline">\(-2 \log \mathcal{L}\)</span> from 840.2 to 831.6, which is apparently significantly lower, given the cost of two extra parameters <span class="text-nowrap">(<span class="math inline">\(p = 0.0133\)</span>).</span> We can conclude the effect of treatment differs between men and women. The test does not show for <em>which</em> medicine, or by how much. For that, estimate the effect of each medicine in men and in women (see <a href="./interaction.html#interaction-dummy">Interaction</a>).</p>
+<p>For a single term, such as this interaction, comparing models answers the same question as an <a href="./interaction.html#interaction-slope">omnibus test</a> (<code>Anova(m1)</code> in R, <code>m1.wald_test_terms(scalar=True)</code> in Python), and neither is preferable. Comparing models is more general, because the models can differ by several terms at once. For example, to test whether the medicines have any effect at all, in men or in women, we could compare <code>m1</code> to a model without <code>medicine</code> (<code>attacks ~ sex</code>).</p>
+<p><small><span class="text-grey">Here, the <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> of <code>Anova(m1)</code> is slightly different <span class="text-nowrap">(<span class="math inline">\(p = 0.0119\)</span>),</span> because it does not re-estimate the dispersion parameter for the smaller model. For Poisson and binomial models, it is identical. Python’s <code>wald_test_terms</code> uses another approximation (a Wald test), so its <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> differs as well.</span></small></p>
+</div>
+</div>
+</div>
+<p>AIC and BIC can compare any number of models, whether or not these are nested. Lower values are better.</p>
+<div class="block-label">
+<p>Mathematical formula:</p>
+</div>
+<p><span class="math display">\[\begin{align}
+\text{AIC} &amp;= -2 \log \mathcal{L} + 2k \\
+\text{BIC} &amp;= -2 \log \mathcal{L} + k \log (n)
+\end{align}\]</span></p>
+<p>where <span class="math inline">\(k\)</span> is the number of estimated parameters and <span class="math inline">\(n\)</span> the number of observations.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The number of parameters, for the models discussed so far, equals the number of estimated coefficients in the regression table and, for example, the dispersion parameter of a negative binomial model.</p></div></div><p>AIC prefers the larger of two models if <span class="math inline">\(-2 \log \mathcal{L}\)</span> decreases by more than <span class="math inline">\(2\)</span> per extra parameter, BIC if it decreases by more than <span class="text-nowrap"><span class="math inline">\(\log (n)\)</span>.</span> BIC is therefore generally stricter about parsimony (finding as simple a model as possible that explains well).</p>
+<p>While there is no universally agreed-upon threshold, a difference in AIC or BIC below 2 is generally considered too small to favor either model over the other <span class="citation" data-cites="burnham2002 kass1995"><a href="references.html#ref-burnham2002" role="doc-biblioref">[3]</a>, <a href="references.html#ref-kass1995" role="doc-biblioref">[20]</a></span>. A common rule of thumb is therefore to favor the more complex model only if its AIC or BIC is at least 2 lower, and the simpler model otherwise (as it apparently does not warrant the increased model complexity).</p>
+<p>AIC approximates how well a model predicts new observations. For the observations a model was fitted to, <span class="math inline">\(-2 \log \mathcal{L}\)</span> is too optimistic. Leave-one-out cross-validation avoids this: It leaves out each observation in turn, fits the model to the others, and computes <span class="math inline">\(-2 \log \mathcal{L}\)</span> for the one left out. AIC approximates the total without refitting the model, by adding <span class="math inline">\(2k\)</span> to correct for the optimism. This is a large-sample approximation, which also requires that the model describes the data well <span class="citation" data-cites="stone1977"><a href="references.html#ref-stone1977" role="doc-biblioref">[9]</a></span>.</p>
+<div class="lang-main">
+<div class="block-label">
+<p>Code:</p>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m0, m1)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(m0, m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m0.aic, m1.aic)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m0.bic, m1.bic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><small><span class="text-grey"><code>m0</code> and <code>m1</code> stand for any two models of the same outcome, fitted to the same observations.</span></small></p>
+<div class="example callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Example
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A clinic wants to predict how many asthma attacks patients will have in the next year. It has three options:</p>
+<ol type="1">
+<li>A lung function test (<code>m1</code>). This measures the volume of air a patient can exhale in one second (<code>lung</code>, in liters).</li>
+<li>A questionnaire (<code>m2</code>). This asks whether the patient smokes (<code>smoking</code>) and how many days they had symptoms in the past month (<code>symptoms</code>).</li>
+<li>Both (<code>m3</code>).</li>
+</ol>
+<p>All variables were recorded for 200 patients, and their asthma attacks were counted over the following year. The question is which option predicts best, so we choose by AIC. BIC is shown for comparison:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href=""><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href=""><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"MASS"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(attacks <span class="sc">~</span> lung, data)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(attacks <span class="sc">~</span> smoking <span class="sc">+</span> symptoms, data)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(attacks <span class="sc">~</span> smoking <span class="sc">+</span> symptoms <span class="sc">+</span> lung, data)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   df      AIC
+m1  3 904.3366
+m2  4 873.6761
+m3  5 869.5068</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(m1, m2, m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   df      BIC
+m1  3 914.2315
+m2  4 886.8693
+m3  5 885.9984</code></pre>
+</div>
+</div>
+<p><small><span class="text-grey">The column <code>df</code> shows the number of estimated parameters <span class="text-nowrap">(<span class="math inline">\(k\)</span>),</span> including the dispersion parameter.</span></small></p>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> smf.negativebinomial(<span class="st">"attacks ~ lung"</span>, data).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="op">=</span> smf.negativebinomial(<span class="st">"attacks ~ smoking + symptoms"</span>, data).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>m3 <span class="op">=</span> smf.negativebinomial(<span class="st">"attacks ~ smoking + symptoms + lung"</span>, data).fit(disp<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m1.aic, m2.aic, m3.aic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>904.3365921383996 873.676071616474 869.5067726444638</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m1.bic, m2.bic, m3.bic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>914.2315442380437 886.8693410826662 885.998359477204</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>AIC is lowest for <code>m3</code>. We therefore expect the lung function test and the questionnaire together to predict the attacks of new patients best, even though this model has the most parameters. Compared to the questionnaire alone, the AIC of <code>m3</code> is 4.2 lower. That is enough to prefer <code>m3</code>. BIC is only 0.9 lower, because its penalty for the extra parameter is larger <span class="text-nowrap">(<span class="math inline">\(\log (200) \approx 5.3\)</span></span> instead of <span class="text-nowrap"><span class="math inline">\(2\)</span>).</span> By BIC, we would therefore choose the questionnaire alone. We follow AIC, because the goal is prediction.</p>
+<p>A likelihood ratio test would not answer this question. It could compare <code>m2</code> to <code>m3</code>, but that tests whether lung function has an effect when the questionnaire is already in the model <span class="text-nowrap">(<span class="math inline">\(p = 0.0130\)</span>).</span> It does not show which of the three options predicts best.</p>
+<p>Only the differences between models of the same outcome have a meaning, not the values themselves. A low AIC therefore does not show that a model predicts <em>well</em>. That requires a separate test set or cross-validation (see <a href="#goal-prediction">Prediction</a>).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>What if the measures disagree?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In the first example (the asthma trial), adding the interaction lowered <span class="math inline">\(-2 \log \mathcal{L}\)</span> by 8.6 at the cost of two extra parameters. Whether that is enough depends on the measure:</p>
+<table class="w-auto caption-top table">
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Result</th>
+<th>Preferred model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Likelihood ratio test</td>
+<td><span class="math inline">\(p = 0.0133\)</span></td>
+<td>with interaction</td>
+</tr>
+<tr class="even">
+<td>AIC</td>
+<td>850.2 without, 845.6 with</td>
+<td>with interaction</td>
+</tr>
+<tr class="odd">
+<td>BIC</td>
+<td>866.2 without, 868.0 with</td>
+<td>without interaction</td>
+</tr>
+</tbody>
+</table>
+<p>None of these are wrong, because they answer different questions. The planned question was whether the effect of treatment differs between men and women. The likelihood ratio test answers that question, so its conclusion stands. BIC prefers the model without interaction by only 1.8, which is too small a difference to draw conclusions from. It does not show that there is no interaction.</p>
+<p>What you should not do is try all three and report the one that supports your hypothesis. This raises the false positive rate, as does trying several models (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-data-driven" class="level2 page-columns page-full" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="sec-data-driven"><span class="header-section-number">6.4</span> What data-driven selection does to <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and estimates</h2>
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-data-driven"><span class="header-section-number">6.4</span> Effect of data-driven selection on <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> &amp; estimates</h2>
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict goal-off" aria-hidden="true">Prediction</span></p>
 </div>
-<p>If the analysis is based on the data,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> the false positive rate is no longer guaranteed to be <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="gelmanloken2014"><a href="references.html#ref-gelmanloken2014" role="doc-biblioref">[20]</a></span>. The effect can be large: A simulation study found that deciding whether and how to include just <em>one</em> explanatory variable, and reporting whichever choice gave a significant result, raised the false positive rate from 5% to 12% <span class="citation" data-cites="simmons2011"><a href="references.html#ref-simmons2011" role="doc-biblioref">[21]</a></span>. Confidence intervals become too narrow, and the effects that are selected are estimated too far from zero, because an effect is more likely to be selected when the sample exaggerates it <span class="citation" data-cites="whittingham2006 heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-whittingham2006" role="doc-biblioref">[22]</a></span>. Common ways of choosing the model by the data:</p>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;As opposed to chosen based on the research question, primary outcome and study design.</p></div></div><div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Selecting terms</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Simplifying after a check</a></li></ul>
+<p>If the analysis is based on the data,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> the false positive rate is no longer guaranteed to be <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="gelmanloken2014"><a href="references.html#ref-gelmanloken2014" role="doc-biblioref">[21]</a></span>. The effect can be large: A simulation study found that deciding whether and how to include just <em>one</em> explanatory variable, and reporting whichever choice gave a significant result, raised the false positive rate from 5% to 12% <span class="citation" data-cites="simmons2011"><a href="references.html#ref-simmons2011" role="doc-biblioref">[22]</a></span>. Confidence intervals become too narrow, and the effects that are selected are estimated too far from zero, because an effect is more likely to be selected when the sample exaggerates it <span class="citation" data-cites="whittingham2006 heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-whittingham2006" role="doc-biblioref">[23]</a></span>. Common ways of choosing the model by the data:</p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;As opposed to chosen based on the research question, primary outcome and study design.</p></div></div><div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Selecting terms</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Simplifying after a check</a></li></ul>
 <div class="tab-content">
-<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
-<p>Stepwise selection, removing terms that are not significant, is the most common example <span class="citation" data-cites="whittingham2006 heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-whittingham2006" role="doc-biblioref">[22]</a></span>. Removing a confounder because it is not significant also biases the estimate of the effect you are interested in <span class="citation" data-cites="mickey1989"><a href="references.html#ref-mickey1989" role="doc-biblioref">[23]</a></span>. Likewise, removing an interaction because it is not significant biases the estimates, even if there is no interaction at all <span class="citation" data-cites="kahan2013"><a href="references.html#ref-kahan2013" role="doc-biblioref">[24]</a></span>.</p>
-<p><strong>Statistical measures like AIC do not avoid this problem</strong>. For a term with one parameter, selection based on lower AIC is identical to selecting <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> below <span class="text-nowrap"><span class="math inline">\(0.157\)</span>.</span> R’s <code>step()</code> function, which adds and removes terms by AIC, therefore performs stepwise selection with <span class="text-nowrap"><span class="math inline">\(\alpha \approx 0.157\)</span>.</span> BIC and adjusted <span class="math inline">\(R^2\)</span> are likewise thresholds for the <span class="text-nowrap"><span class="math inline">\(p\)</span>-value,</span> each with a different <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="heinze2018 murtaugh2014"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-murtaugh2014" role="doc-biblioref">[25]</a></span>.</p>
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<p>Stepwise selection (adding/removing terms based on significance) is the most common example <span class="citation" data-cites="whittingham2006 heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-whittingham2006" role="doc-biblioref">[23]</a></span>. Removing a confounder because it is not significant also biases the estimate of the effect you are interested in <span class="citation" data-cites="mickey1989"><a href="references.html#ref-mickey1989" role="doc-biblioref">[24]</a></span>. Likewise, removing an interaction because it is not significant biases the estimates, even if there is no interaction at all <span class="citation" data-cites="kahan2013"><a href="references.html#ref-kahan2013" role="doc-biblioref">[25]</a></span>.</p>
+<p><strong>Statistical measures like AIC do not avoid this problem</strong>. For a term with one parameter, selection based on lower AIC is identical to selecting <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> below <span class="text-nowrap"><span class="math inline">\(0.157\)</span>.</span> R’s <code>step()</code> function, which adds and removes terms by AIC, therefore performs stepwise selection with <span class="text-nowrap"><span class="math inline">\(\alpha \approx 0.157\)</span>.</span> BIC and adjusted <span class="math inline">\(R^2\)</span> are likewise thresholds for the <span class="text-nowrap"><span class="math inline">\(p\)</span>-value,</span> each with a different <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="heinze2018 murtaugh2014"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-murtaugh2014" role="doc-biblioref">[26]</a></span>.</p>
 </div>
-<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
-<p>A non-significant diagnostic check is not a good reason to switch to a simpler model. With few observations, diagnostics often miss the very problems they are meant to detect, and choosing the model by such a check inflates the false positive rate <span class="citation" data-cites="campbell2021 grambsch1991"><a href="references.html#ref-campbell2021" role="doc-biblioref">[17]</a>, <a href="references.html#ref-grambsch1991" role="doc-biblioref">[26]</a></span>.</p>
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<p>A non-significant diagnostic check is not a good reason to switch to a simpler model. With few observations, diagnostics often miss the problems they are meant to detect, and choosing the model by such a check inflates the false positive rate <span class="citation" data-cites="campbell2021 grambsch1991"><a href="references.html#ref-campbell2021" role="doc-biblioref">[17]</a>, <a href="references.html#ref-grambsch1991" role="doc-biblioref">[27]</a></span>.</p>
 </div>
 </div>
 </div>
 <p>For exploratory research, these biases are acceptable, as long as the report clearly states the type of research question. Present the results as hypotheses for further research. Claiming you have found something significant after selecting the model on the same data is analogous to shooting a ball and moving the goalpost to wherever it lands.</p>
 <div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -945,12 +1114,12 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <dl>
 <dt>“Model selection is harmless if done in moderation.”</dt>
 <dd>
-<p>Even the selection of a <em>single term</em> can greatly affect the false positive rate.</p>
+<p>Even the selection of a <em>single variable</em> can greatly affect the false positive rate <span class="citation" data-cites="simmons2011"><a href="references.html#ref-simmons2011" role="doc-biblioref">[22]</a></span>.</p>
 </dd>
 <dt>“Model selection is harmless, as long as the selection is reported.”</dt>
 <dd>
@@ -962,7 +1131,7 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 </dd>
 <dt>“Multiple testing correction can account for model selection.”</dt>
 <dd>
-That works only if every candidate model gives a valid test of the same hypothesis, which is rarely the case. A Poisson model of overdispersed counts, for instance, gives too many false positives, and halving <span class="math inline">\(\alpha\)</span> does not fix that <span class="citation" data-cites="horton2007"><a href="references.html#ref-horton2007" role="doc-biblioref">[27]</a></span>. With and without the interaction <code>x1:x2</code>, the coefficient of <code>x1</code> is not even the same effect. With the interaction, it is the effect of <code>x1</code> where <code>x2</code> is zero (see <a href="interaction.html#summary-interaction">Interaction</a>). Methods that do account for the choice of model exist <span class="citation" data-cites="berk2013 harrell2015"><a href="references.html#ref-berk2013" role="doc-biblioref">[28]</a>, <a href="references.html#ref-harrell2015" role="doc-biblioref">[29]</a></span>, but they are beyond the scope of this book.
+That works only if every candidate model gives a valid test of the same hypothesis, which is rarely the case. A Poisson model of overdispersed counts, for instance, gives too many false positives, and halving <span class="math inline">\(\alpha\)</span> does not fix that <span class="citation" data-cites="horton2007"><a href="references.html#ref-horton2007" role="doc-biblioref">[28]</a></span>. With and without the interaction <code>x1:x2</code>, the coefficient of <code>x1</code> is not even the same effect. With the interaction, it is the effect of <code>x1</code> where <code>x2</code> is zero (see <a href="interaction.html#summary-interaction">Interaction</a>). Methods that do account for the choice of model exist <span class="citation" data-cites="berk2013 harrell2015"><a href="references.html#ref-berk2013" role="doc-biblioref">[29]</a>, <a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>, but they are beyond the scope of this book.
 </dd>
 </dl>
 </div>
@@ -974,8 +1143,8 @@ That works only if every candidate model gives a valid test of the same hypothes
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict">Prediction</span></p>
 </div>
-<p>There is a limit to how many parameters you can estimate with a given amount of data. A rough guideline is 10–20 observations per estimated coefficient for continuous outcomes, and 10–20 events of the minority group per coefficient for binary outcomes <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[29]</a></span>.</p>
-<p>Without more advanced techniques, like regularization, a model that has too many parameters relative to the effective sample size will <strong>overfit</strong>. It describes the <em>sample</em> well, but generalizes poorly to its <em>population</em>. Conversely, a model that is too simple for the pattern in the data will <strong>underfit</strong>. <a href="#fig-overfit" class="quarto-xref">Figure&nbsp;<span>6.5</span></a> illustrates both.</p>
+<p>There is a limit to how many parameters you can estimate with a given effective sample size: A rough guideline is 10–20 observations per estimated coefficient for continuous outcomes, and 10–20 events of the minority group per coefficient for binary outcomes <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>.</p>
+<p>Without more advanced techniques, like regularization, a model that has too many parameters relative to the effective sample size will <strong>overfit</strong>. It describes the <em>sample</em> well, but generalizes poorly to its <em>population</em>. Conversely, a model that is too simple for the pattern in the data will <strong>underfit</strong>:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-overfit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three scatter plots of the same 30 points, which first rise and then fall as x increases. Left, underfit (linear): a straight rising line that misses the curve. Middle, good fit (quadratic): a smooth curve that rises and falls with the points. Right, overfit (15th degree): a wiggly curve that passes close to every point, with deep dips between them.">
@@ -990,7 +1159,7 @@ Figure&nbsp;6.5: The same 30 observations, fitted with 2, 3 and 16 coefficients.
 </div>
 </div>
 </div>
-<p>More parameters lower the bias of the predictions, but raise their variance: how much the predictions would change in another sample. The total error is smallest in between (<a href="#fig-bias-variance" class="quarto-xref">Figure&nbsp;<span>6.6</span></a>). For prediction, cross-validation estimates where that balance lies, and AIC approximates it (see <a href="#comparing-models">measures for comparing models</a>). For inference, the question determines the model. If the data cannot support it, reduce the number of parameters without using the outcome (see <a href="#many-confounders">What if I have many potential confounders?</a>).</p>
+<p>More parameters lower the bias of the predictions, but raise their variance (i.e., how much the predictions would change in another sample). The lowest total error is obtained by striking the right balance:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-bias-variance" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three curves against model complexity, from too few to too many parameters. Bias squared falls, variance rises, and their total is U-shaped, lowest at a point labeled optimal.">
@@ -1005,10 +1174,12 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 </div>
 </div>
+<p>For prediction and exploration, cross-validation estimates where that balance lies, and AIC provides a quick approximation. For inference, any data-driven optimization invalidates the results if not accounted for (see the <a href="#sec-data-driven">previous section</a>). If the effective sample size cannot support the intended model complexity, collect more observations, or reduce the number of parameters <em>without</em> using the outcome.</p>
 <p>Interactions are more ‘expensive’ to estimate. In a balanced design with two groups for each variable, the standard error of an interaction is twice that of a main effect, so estimating it equally precisely takes four times as many observations.</p>
-<p>Explanatory variables that carry largely the same information are called colinear.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The model can then hardly separate their effects, and their standard errors grow <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[29]</a></span>. In the extreme, one variable is the sum of others, such as body weight, which is the sum of fat-free mass and fat mass. The model then cannot estimate all three, and R reports <code>NA</code> for one of them. If confounders are perfectly colinear, one of them can be left out, because the others carry the same information. Otherwise, colinearity among confounders is no reason to remove any of them. It widens only their own confidence intervals, not that of the variable of interest, whereas removing a confounder can bias the estimate of interest. There are better ways than including strongly colinear confounders as they are, such as combining them without using the outcome (see <a href="#many-confounders">What if I have many potential confounders?</a>).</p>
-<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Also collinear, or multicollinear, which all have the same meaning.<br>See: <a href="https://stats.stackexchange.com/q/316213/176202">stats.stackexchange.com/q/316213</a></p></div></div><div id="many-confounders" class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<p>Explanatory variables that carry largely the same information are called colinear.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> The model can hardly separate their effects, and their standard errors grow very large <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>. In the extreme case, one variable is the sum of others: body weight is the sum of fat-free mass and fat mass. Hence, a model cannot estimate all three (R reports <code>NA</code> for one of them; Python <a href="https://www.statsmodels.org/stable/pitfalls.html#rank-deficient-exog-perfect-multicollinearity">splits the effect</a> without an error).</p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Also collinear, or multicollinear, which all have the same meaning.<br>See: <a href="https://stats.stackexchange.com/q/316213/176202">stats.stackexchange.com/q/316213</a></p></div></div><p>If confounders are <em>perfectly</em> colinear, one of them can be safely left out, because the others carry the same information. Otherwise, imperfect colinearity among confounders is no reason to remove any of them. It widens only their <em>own</em> confidence intervals, not that of the variable of interest, whereas removing a confounder can bias the estimate of interest. There are better ways than including strongly colinear confounders as is, such as combining them without using the outcome.</p>
+<div id="many-confounders" class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1017,7 +1188,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>As confounders are usually not of interest to the research question, but more of a ‘nuisance’ parameter, you can combine, summarize, or reduce them, as long as you do not use the outcome:</p>
 <ol type="1">
@@ -1032,16 +1203,16 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 <section id="quiz" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="quiz">Quiz</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Question 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Answer</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">Question 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Answer</a></li></ul>
 <div class="tab-content">
-<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <p>A colleague analyzes the number of hospital visits of 15 patients with a Poisson GLM. The dispersion test in the diagnostics is not significant <span class="text-nowrap">(<span class="math inline">\(p = 0.21\)</span>),</span> so a Poisson model is kept. Which statement is correct?</p>
 <p><strong>A.</strong> This is fine, as the test demonstrates there is no overdispersion.<br>
 <strong>B.</strong> A negative binomial model must only be used if the test is significant.<br>
 <strong>C.</strong> A negative binomial model from the start would have been safer.<br>
 <strong>D.</strong> They should report the model with the smallest <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> for the effect of interest.</p>
 <div class="hint callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1050,21 +1221,21 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>What does a non-significant test show? And what does the <a href="#goal-inference">checklist for inference</a> recommend for counts?</p>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
 <p>A colleague analyzes the number of hospital visits of 15 patients with a Poisson GLM. The dispersion test in the diagnostics is not significant <span class="text-nowrap">(<span class="math inline">\(p = 0.21\)</span>),</span> so a Poisson model is kept. Which statement is correct?</p>
 <p><strong>A.</strong> This is fine, as the test demonstrates there is no overdispersion.<br>
 <strong>B.</strong> A negative binomial model must only be used if the test is significant.<br>
 <strong>C. A negative binomial model from the start would have been safer.</strong><br>
 <strong>D.</strong> They should report the model with the smallest <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> for the effect of interest.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1073,7 +1244,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>A.</strong> Failure to detect overdispersion does not prove there is none. With only 15 observations, a dispersion test has limited power.<br>
 <strong>B.</strong> Switching only when the test is significant means keeping the Poisson model whenever the test misses overdispersion, which inflates the false positive rate.<br>
@@ -1086,16 +1257,16 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Question 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Answer</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href="">Question 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href="">Answer</a></li></ul>
 <div class="tab-content">
-<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <p>A trial compares two medicines in men and women. The interaction between medicine and sex is not significant: The difference in effect between men and women is estimated at <span class="math inline">\(2.0\)</span> mmHg (95% confidence interval from <span class="math inline">\(-2.7\)</span> to <span class="math inline">\(6.7\)</span> mmHg, <span class="text-nowrap"><span class="math inline">\(p = 0.40\)</span>).</span> A difference of less than <span class="math inline">\(5\)</span> mmHg would not matter in practice. What do you do?</p>
 <p><strong>A.</strong> Remove the interaction, because it is not significant.<br>
 <strong>B.</strong> Remove the interaction, because its estimate is smaller than <span class="math inline">\(5\)</span> mmHg.<br>
 <strong>C.</strong> Keep the interaction, and conclude that you could not determine whether the effect differs between men and women.<br>
 <strong>D.</strong> Keep the interaction, and report the row of the medicine as its effect in everyone.</p>
 <div class="hint callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1104,21 +1275,21 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>When is a term negligible? Compare the confidence interval with the effects that would matter.</p>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
 <p>A trial compares two medicines in men and women. The interaction between medicine and sex is not significant: The difference in effect between men and women is estimated at <span class="math inline">\(2.0\)</span> mmHg (95% confidence interval from <span class="math inline">\(-2.7\)</span> to <span class="math inline">\(6.7\)</span> mmHg, <span class="text-nowrap"><span class="math inline">\(p = 0.40\)</span>).</span> A difference of less than <span class="math inline">\(5\)</span> mmHg would not matter in practice. What do you do?</p>
 <p><strong>A.</strong> Remove the interaction, because it is not significant.<br>
 <strong>B.</strong> Remove the interaction, because its estimate is smaller than <span class="math inline">\(5\)</span> mmHg.<br>
 <strong>C. Keep the interaction, and conclude that you could not determine whether the effect differs between men and women.</strong><br>
 <strong>D.</strong> Keep the interaction, and report the row of the medicine as its effect in everyone.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1127,7 +1298,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>A.</strong> A non-significant term is not the same as a negligible one.<br>
 <strong>B.</strong> The estimate alone is not enough. The interval reaches <span class="math inline">\(6.7\)</span> mmHg, a difference that would matter.<br>
@@ -1199,35 +1370,38 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 <div id="ref-altman1995" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[19] </div><div class="csl-right-inline">D. G. Altman and J. M. Bland, <span>“Statistics notes: Absence of evidence is not evidence of absence,”</span> <em>BMJ</em>, vol. 311, no. 7003, p. 485, Aug. 1995, doi: <a href="https://doi.org/10.1136/bmj.311.7003.485">10.1136/bmj.311.7003.485</a>.</div>
 </div>
+<div id="ref-kass1995" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">R. E. Kass and A. E. Raftery, <span>“Bayes factors,”</span> <em>Journal of the American Statistical Association</em>, vol. 90, no. 430, pp. 773–795, 1995, doi: <a href="https://doi.org/10.1080/01621459.1995.10476572">10.1080/01621459.1995.10476572</a>.</div>
+</div>
 <div id="ref-gelmanloken2014" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div><div class="csl-right-inline">A. Gelman and E. Loken, <span>“The statistical crisis in science,”</span> <em>American Scientist</em>, vol. 102, no. 6, pp. 460–465, 2014.</div>
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">A. Gelman and E. Loken, <span>“The statistical crisis in science,”</span> <em>American Scientist</em>, vol. 102, no. 6, pp. 460–465, 2014.</div>
 </div>
 <div id="ref-simmons2011" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div><div class="csl-right-inline">J. P. Simmons, L. D. Nelson, and U. Simonsohn, <span>“False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant,”</span> <em>Psychological Science</em>, vol. 22, no. 11, pp. 1359–1366, 2011, doi: <a href="https://doi.org/10.1177/0956797611417632">10.1177/0956797611417632</a>.</div>
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">J. P. Simmons, L. D. Nelson, and U. Simonsohn, <span>“False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant,”</span> <em>Psychological Science</em>, vol. 22, no. 11, pp. 1359–1366, 2011, doi: <a href="https://doi.org/10.1177/0956797611417632">10.1177/0956797611417632</a>.</div>
 </div>
 <div id="ref-whittingham2006" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div><div class="csl-right-inline">M. J. Whittingham, P. A. Stephens, R. B. Bradbury, and R. P. Freckleton, <span>“Why do we still use stepwise modelling in ecology and behaviour?”</span> <em>Journal of Animal Ecology</em>, vol. 75, no. 5, pp. 1182–1189, 2006.</div>
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">M. J. Whittingham, P. A. Stephens, R. B. Bradbury, and R. P. Freckleton, <span>“Why do we still use stepwise modelling in ecology and behaviour?”</span> <em>Journal of Animal Ecology</em>, vol. 75, no. 5, pp. 1182–1189, 2006.</div>
 </div>
 <div id="ref-mickey1989" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div><div class="csl-right-inline">R. M. Mickey and S. Greenland, <span>“The impact of confounder selection criteria on effect estimation,”</span> <em>American Journal of Epidemiology</em>, vol. 129, no. 1, pp. 125–137, 1989.</div>
+<div class="csl-left-margin">[24] </div><div class="csl-right-inline">R. M. Mickey and S. Greenland, <span>“The impact of confounder selection criteria on effect estimation,”</span> <em>American Journal of Epidemiology</em>, vol. 129, no. 1, pp. 125–137, 1989.</div>
 </div>
 <div id="ref-kahan2013" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div><div class="csl-right-inline">B. C. Kahan, <span>“Bias in randomised factorial trials,”</span> <em>Statistics in Medicine</em>, vol. 32, no. 26, pp. 4540–4549, 2013, doi: <a href="https://doi.org/10.1002/sim.5869">10.1002/sim.5869</a>.</div>
+<div class="csl-left-margin">[25] </div><div class="csl-right-inline">B. C. Kahan, <span>“Bias in randomised factorial trials,”</span> <em>Statistics in Medicine</em>, vol. 32, no. 26, pp. 4540–4549, 2013, doi: <a href="https://doi.org/10.1002/sim.5869">10.1002/sim.5869</a>.</div>
 </div>
 <div id="ref-murtaugh2014" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div><div class="csl-right-inline">P. A. Murtaugh, <span>“In defense of <span>P</span> values,”</span> <em>Ecology</em>, vol. 95, no. 3, pp. 611–617, 2014, doi: <a href="https://doi.org/10.1890/13-0590.1">10.1890/13-0590.1</a>.</div>
+<div class="csl-left-margin">[26] </div><div class="csl-right-inline">P. A. Murtaugh, <span>“In defense of <span>P</span> values,”</span> <em>Ecology</em>, vol. 95, no. 3, pp. 611–617, 2014, doi: <a href="https://doi.org/10.1890/13-0590.1">10.1890/13-0590.1</a>.</div>
 </div>
 <div id="ref-grambsch1991" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div><div class="csl-right-inline">P. M. Grambsch and P. C. O’Brien, <span>“The effects of transformations and preliminary tests for non-linearity in regression,”</span> <em>Statistics in Medicine</em>, vol. 10, no. 5, pp. 697–709, 1991.</div>
+<div class="csl-left-margin">[27] </div><div class="csl-right-inline">P. M. Grambsch and P. C. O’Brien, <span>“The effects of transformations and preliminary tests for non-linearity in regression,”</span> <em>Statistics in Medicine</em>, vol. 10, no. 5, pp. 697–709, 1991.</div>
 </div>
 <div id="ref-horton2007" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div><div class="csl-right-inline">N. J. Horton, E. Kim, and R. Saitz, <span>“A cautionary note regarding count models of alcohol consumption in randomized controlled trials,”</span> <em>BMC Medical Research Methodology</em>, vol. 7, p. 9, 2007, doi: <a href="https://doi.org/10.1186/1471-2288-7-9">10.1186/1471-2288-7-9</a>.</div>
+<div class="csl-left-margin">[28] </div><div class="csl-right-inline">N. J. Horton, E. Kim, and R. Saitz, <span>“A cautionary note regarding count models of alcohol consumption in randomized controlled trials,”</span> <em>BMC Medical Research Methodology</em>, vol. 7, p. 9, 2007, doi: <a href="https://doi.org/10.1186/1471-2288-7-9">10.1186/1471-2288-7-9</a>.</div>
 </div>
 <div id="ref-berk2013" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[28] </div><div class="csl-right-inline">R. Berk, L. Brown, A. Buja, K. Zhang, and L. Zhao, <span>“Valid post-selection inference,”</span> <em>The Annals of Statistics</em>, vol. 41, no. 2, pp. 802–837, 2013.</div>
+<div class="csl-left-margin">[29] </div><div class="csl-right-inline">R. Berk, L. Brown, A. Buja, K. Zhang, and L. Zhao, <span>“Valid post-selection inference,”</span> <em>The Annals of Statistics</em>, vol. 41, no. 2, pp. 802–837, 2013.</div>
 </div>
 <div id="ref-harrell2015" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[29] </div><div class="csl-right-inline">F. E. Harrell, <em>Regression modeling strategies: With applications to linear models, logistic and ordinal regression, and survival analysis</em>, 2nd ed. Cham: Springer, 2015.</div>
+<div class="csl-left-margin">[30] </div><div class="csl-right-inline">F. E. Harrell, <em>Regression modeling strategies: With applications to linear models, logistic and ordinal regression, and survival analysis</em>, 2nd ed. Cham: Springer, 2015.</div>
 </div>
 </div>
 </section>
@@ -1407,7 +1581,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 (function () {
   function pause(el) {
     if (!el) return;
-    el.querySelectorAll('iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+    el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
       try {
         f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
       } catch (e) {}
