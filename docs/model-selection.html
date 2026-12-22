@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a53dd5e1693e9c1b776588916dca1e69.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4130c8891a5151da2e58295b9b7f43bd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a53dd5e1693e9c1b776588916dca1e69.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6bf2b725154324919a3f09438271368f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -556,7 +556,7 @@ window.Quarto = {
 <ul>
 <li>Does a compound affect blood pressure?</li>
 <li>Which diet is most effective, and by how much?</li>
-<li>Does a medicine work differently in men and women? <small><span class="text-grey">(example of an <a href="interaction.html">interaction</a>)</span></small></li>
+<li>Does a medicine work differently in men and women? <small><span class="text-grey">(example of an interaction)</span></small></li>
 </ul>
 <div class="block-label">
 <p>Model selection:</p>
@@ -565,7 +565,7 @@ window.Quarto = {
 <div class="checklist">
 <ul>
 <li><span class="ok">✓</span> Choosing a flexible model from the start, or making it <em>more</em> flexible when diagnostics reveal a problem you did not foresee, such as a curved relationship.</li>
-<li><span class="ok">✓</span> Reducing dimensions without using the outcome (e.g., <a href="https://en.wikipedia.org/wiki/Principal_component_analysis" target="_blank" rel="noreferrer noopener">PCA</a> on the explanatory variables).</li>
+<li><span class="ok">✓</span> Reducing dimensions without using the outcome (e.g., principal component analysis on the explanatory variables).</li>
 <li><span class="ok">✓</span> Comparing models when the choice of model <em>is</em> the answer to a planned question.<br><small><span class="text-grey">(e.g., a model with and without interaction, or competing hypotheses compared by AIC <span class="citation" data-cites="burnham2002"><a href="references.html#ref-burnham2002" role="doc-biblioref">[3]</a></span>)</span></small></li>
 <li><span class="no">✗</span> Adding or removing terms based on <span class="text-nowrap"><span class="math inline">\(p\)</span>-values,</span> (adjusted) <span class="text-nowrap"><span class="math inline">\(R^2\)</span>,</span> AIC, BIC, etc. (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</li>
 <li><span class="no">✗</span> Using a simpler or less robust analysis after a check found nothing <span class="citation" data-cites="rasch2011 zimmerman2004"><a href="references.html#ref-rasch2011" role="doc-biblioref">[4]</a>, <a href="references.html#ref-zimmerman2004" role="doc-biblioref">[5]</a></span>.<br><small><span class="text-grey">(e.g., a Poisson model after a non-significant overdispersion test)</span></small></li>
@@ -590,7 +590,7 @@ window.Quarto = {
 <div class="block-label">
 <p>Model selection:</p>
 </div>
-<p>Any method is acceptable, including choosing variables based on the <a href="#comparing-models">measures for comparing models</a> later in this chapter. However, some methods are less stable than others. With stepwise regression (adding/removing one variable at a time), a slightly different sample often leads to a different set of variables, especially when the variables are <a href="#sample-size">correlated</a> <span class="citation" data-cites="heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a></span>. Treat selected variables as a ‘plausible set’ at best.</p>
+<p>Any method is acceptable, including choosing variables based on the <a href="#comparing-models">measures for comparing models</a> later in this chapter. However, some methods are less stable than others. With stepwise regression (adding/removing one variable at a time), a slightly different sample often leads to a different set of variables, especially when the variables are correlated <span class="citation" data-cites="heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a></span>. Treat selected variables as a ‘plausible set’ at best.</p>
 <div class="block-label">
 <p>Reporting:</p>
 </div>
@@ -616,7 +616,7 @@ window.Quarto = {
 <div class="block-label">
 <p>Model selection:</p>
 </div>
-<p>Predictive modeling uses a holdout set, or cross-validation, to report performance on unseen observations. Model selection is fine for predictive modeling, as long as you <strong>include any model selection in the training procedure</strong>. Additionally, model selection can itself <a href="#sample-size">overfit</a>, because the more models you compare, the more likely the best one partly fits noise in the data used to choose it <span class="citation" data-cites="cawley2010"><a href="references.html#ref-cawley2010" role="doc-biblioref">[8]</a></span>.</p>
+<p>Predictive modeling uses a holdout set, or cross-validation, to report performance on unseen observations. Model selection is fine for predictive modeling, as long as <strong>any model selection is included in the training procedure</strong>. Additionally, model selection can itself <a href="#sample-size">overfit</a>, because the more models are considered, the more likely the best one just happens to fit well on this one particular sample <span class="citation" data-cites="cawley2010"><a href="references.html#ref-cawley2010" role="doc-biblioref">[8]</a></span>.</p>
 <div class="checklist">
 <ul>
 <li><span class="ok">✓</span> Including variables that improve predictive performance, as estimated by cross-validation or approximated by AIC <span class="citation" data-cites="stone1977"><a href="references.html#ref-stone1977" role="doc-biblioref">[9]</a></span>.</li>
@@ -632,19 +632,14 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A study can have several goals. For example, in clinical science, it is not uncommon to have a primary outcome with a planned, preregistered analysis, and subgroup analyses with looser rules, because these are considered exploratory. The most important takeaways:</p>
-<ol type="1">
-<li>Decide the goal in advance. Valid choices for one goal can invalidate results for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>.</li>
-<li>Report every choice made during analysis, including what was tried but ultimately not used.</li>
-<li>Do not reuse data for model selection <em>and</em> testing coefficients (too small <span class="text-nowrap"><span class="math inline">\(p\)</span>-values)</span> or estimating predictive performance (too optimistic).</li>
-</ol>
+<p>A study can have several goals. For example, in clinical science, it is not uncommon to have a primary outcome with a planned, preregistered analysis, and subgroup analyses with looser rules, because these are considered exploratory. Decide in advance which analysis serves which goal, because valid choices for one goal can invalidate the results for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>. Inference is the most restrictive of the three: Changing the model based on the outcome can bias the conclusion, which raises the question of how to choose the model in advance.</p>
 </section>
 <section id="in-advance" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="in-advance"><span class="header-section-number">6.2</span> Choosing the model in advance</h2>
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore goal-off" aria-hidden="true">Exploration</span> <span class="goal goal-predict goal-off" aria-hidden="true">Prediction</span></p>
 </div>
-<p>Standard <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and confidence intervals assume that the analysis was fixed before seeing the data <span class="citation" data-cites="ich1998"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a></span>. In practice, what matters is not when a choice is made but <em>what information</em> it uses. Choices that <em>do not</em> use the outcome cannot bias the analysis toward significance and are therefore generally safe. Choices that do use the outcome, including changes <a href="#after-fitting">after fitting</a>, are only acceptable if they do not depend on the estimate of interest <span class="citation" data-cites="ich1998 posch2012"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a>, <a href="references.html#ref-posch2012" role="doc-biblioref">[11]</a></span>. This section explains how to make such choices correctly, and <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a> what happens otherwise.</p>
+<p>Standard <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> and confidence intervals assume that the analysis was fixed before seeing the data <span class="citation" data-cites="ich1998"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a></span>. In practice, what matters is not when a choice is made but <em>what information</em> it uses. Choices that <em>do not</em> use the outcome cannot bias the analysis toward significance and are therefore generally safe. Choices that do use the outcome, including changes after fitting, are only acceptable if they do not depend on the estimate of interest <span class="citation" data-cites="ich1998 posch2012"><a href="references.html#ref-ich1998" role="doc-biblioref">[10]</a>, <a href="references.html#ref-posch2012" role="doc-biblioref">[11]</a></span>. This section explains how to make such choices correctly, and <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a> what happens otherwise.</p>
 <section id="which-variables" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="which-variables">Which variables to include</h3>
 <p>Whether a variable belongs in the model depends on how it is related to the explanatory variable of interest <span class="text-nowrap">(<span class="math inline">\(\boldsymbol{X}\)</span>)</span> and to the outcome <span class="text-nowrap">(<span class="math inline">\(\boldsymbol{Y}\)</span>).</span> A directed acyclic graph (DAG) shows this as a diagram with an arrow from each cause to its effect. <small><span class="text-grey">(<em>Acyclic</em> means the graph never forms a loop.)</span></small></p>
@@ -770,7 +765,7 @@ Figure&nbsp;6.3: Collider bias from <span class="text-nowrap"><span class="math 
 <section id="planned-comparisons" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="planned-comparisons">Planned comparisons</h3>
 <p>Whether to include an interaction does not depend solely on the research question. If subject knowledge suggests that a medicine works differently in men and women, by a clinically relevant amount, then a model without interaction is wrong. Leave it out only if there is no reason to expect it, and do not remove it merely because it is non-significant.</p>
-<p>Comparing models is part of the method only if the comparison itself is the planned question, such as whether the effect of the medicine differs between men and women, or which of several competing hypotheses, each written down beforehand as a model, fits best <span class="citation" data-cites="burnham2002"><a href="references.html#ref-burnham2002" role="doc-biblioref">[3]</a></span>. The comparison then answers that question (see <a href="#comparing-models">measures for comparing models</a>).</p>
+<p>Comparing models is part of the method only if the comparison itself is the planned question, such as whether the effect of the medicine differs between men and women, or which of several competing hypotheses, each written down beforehand as a model, fits best <span class="citation" data-cites="burnham2002"><a href="references.html#ref-burnham2002" role="doc-biblioref">[3]</a></span>. The comparison then answers that question.</p>
 </section>
 <section id="after-fitting" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="after-fitting">Changing the model after fitting</h3>
@@ -780,7 +775,7 @@ Figure&nbsp;6.3: Collider bias from <span class="text-nowrap"><span class="math 
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <span id="after-diagnostics" class="tab-anchor"></span>
-<p>A model chosen in advance can still be wrong in ways the design did not foresee. If the diagnostics reveal a problem, make the model more flexible, for example with an extra term or a transformation for a curved relationship. Report such a change clearly, together with the result of the model as planned. A check that finds nothing, however, is not a valid reason to switch to a simpler model <span class="citation" data-cites="campbell2021"><a href="references.html#ref-campbell2021" role="doc-biblioref">[17]</a></span> (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</p>
+<p>A model chosen in advance can still be wrong in ways the design did not foresee. If the diagnostics reveal a problem, make the model more flexible, for example with an extra term or a transformation for a curved relationship. Report such a change clearly, together with the result of the model as planned. A check that finds nothing, however, is not a valid reason to switch to a simpler model <span class="citation" data-cites="campbell2021"><a href="references.html#ref-campbell2021" role="doc-biblioref">[17]</a></span>.</p>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <span id="negligible-terms" class="tab-anchor"></span>
@@ -818,7 +813,7 @@ Figure&nbsp;6.3: Collider bias from <span class="text-nowrap"><span class="math 
 <div class="callout-body-container callout-body">
 <p>A study tests whether street lights affect the number of caterpillars in roadside vegetation. Of 40 roadside sites, 20 are chosen at random to get LED street lights, and the other 20 stay dark. Later that season, the caterpillars at each site are counted. Before the lights are installed, two other characteristics of each site are recorded. One is the number of shrub species, since caterpillars feed on shrubs. The other is whether the site borders forest or grassland.</p>
 <p>The goal is inferential: Does LED light change the number of caterpillars, and by how much? So we choose the model before the caterpillars are counted. Counts like these are nearly always overdispersed, so we choose a negative binomial GLM instead of a Poisson model. The number of shrub species <em>probably</em> affects the number of caterpillars, so including it makes the estimate of light more precise. Since the shrub species were recorded before the lights were installed, light cannot have affected them. The number of shrub species is therefore neither a mediator nor a collider, and including it does not bias the estimate of light. Habitat could be included for the same reason. Either choice is valid, as long as it is made before seeing the counts. For our example, let’s say we leave habitat out.</p>
-<p>We also leave out bat activity during the experiment. Bats hunt the moths that gather around street lights, so light may reduce the number of caterpillars through bat activity, which makes bat activity a possible <a href="#mediation">mediator</a>. Finally, we have no reason to expect light to affect caterpillars differently next to forest than next to grassland, so the model has no interaction.</p>
+<p>We also leave out bat activity during the experiment. Bats hunt the moths that gather around street lights, so light may reduce the number of caterpillars through bat activity, which makes bat activity a possible mediator. Finally, we have no reason to expect light to affect caterpillars differently next to forest than next to grassland, so the model has no interaction.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-street-lights" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A diagram of five variables in boxes. Arrows point from LED light to caterpillars (marked with a question mark), from LED light to bat activity, from bat activity to caterpillars, and from habitat and shrub species to caterpillars. No arrow points to LED light. LED light, caterpillars and shrub species are black; bat activity and habitat are grey.">
@@ -837,7 +832,7 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 <blockquote class="blockquote">
 <p><em>The number of caterpillars was analyzed with a negative binomial GLM with light and the number of shrub species, as planned before the data were collected. LED light did not significantly change the number of caterpillars (1.10 times as many as in the dark, 95% CI 0.72 to 1.68, <span class="text-nowrap"><span class="math inline">\(p = 0.664\)</span>)</span></em>.</p>
 </blockquote>
-<p>Had we added habitat only <em>after</em> seeing the counts (e.g., because <code>light</code> then became significant), that <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> would not have been valid (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</p>
+<p>Had we added habitat only <em>after</em> seeing the counts (e.g., because <code>light</code> then became significant), that <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> would not have been valid.</p>
 </div>
 </div>
 </div>
@@ -848,7 +843,7 @@ Figure&nbsp;6.4: The effects assumed in the street light study. The arrow with t
 <div class="goal-row">
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict">Prediction</span></p>
 </div>
-<p>This section shows three measures, each for a different question. A likelihood ratio test shows whether there is evidence that extra terms have an effect. AIC (Akaike information criterion) estimates how well a model predicts new observations. BIC (Bayesian information criterion) favors the simplest model that still explains the data well. Because their questions differ, the measures can disagree. Choose the one that fits your question before comparing the models. For inference, use these measures only to answer a <a href="#planned-comparisons">planned comparison</a>.</p>
+<p>This section shows three measures, each for a different question. A likelihood ratio test shows whether there is evidence that extra terms have an effect. AIC (Akaike information criterion) estimates how well a model predicts new observations. BIC (Bayesian information criterion) favors the simplest model that still explains the data well. Because their questions differ, the measures can disagree. Choose the one that fits your question before comparing the models. For inference, use these measures only to answer a planned comparison.</p>
 <p>All three weigh how well a model fits, measured by <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>,</span> against how many parameters it has. <span class="math inline">\(\mathcal{L}\)</span> is the likelihood: the probability of the observed data under the fitted model. The better a model fits, the lower <span class="text-nowrap"><span class="math inline">\(-2 \log \mathcal{L}\)</span>.</span></p>
 <p>If one model contains all terms of the other, the smaller model is said to be ‘nested’ in the larger model. The larger model then always fits at least as well, even if its extra terms have no effect. A likelihood ratio test determines whether it fits significantly better.</p>
 <div class="block-label">
@@ -931,7 +926,7 @@ Response: attacks
 </div>
 </div>
 <p>The interaction lowers <span class="math inline">\(-2 \log \mathcal{L}\)</span> from 840.2 to 831.6, which is apparently significantly lower, given the cost of two extra parameters <span class="text-nowrap">(<span class="math inline">\(p = 0.0133\)</span>).</span> We can conclude the effect of treatment differs between men and women. The test does not show for <em>which</em> medicine, or by how much. For that, estimate the effect of each medicine in men and in women (see <a href="./interaction.html#interaction-dummy">Interaction</a>).</p>
-<p>For a single term, such as this interaction, comparing models answers the same question as an <a href="./interaction.html#interaction-slope">omnibus test</a> (<code>Anova(m1)</code> in R, <code>m1.wald_test_terms(scalar=True)</code> in Python), and neither is preferable. Comparing models is more general, because the models can differ by several terms at once. For example, to test whether the medicines have any effect at all, in men or in women, we could compare <code>m1</code> to a model without <code>medicine</code> (<code>attacks ~ sex</code>).</p>
+<p>For a single term, such as this interaction, comparing models answers the same question as an omnibus test (<code>Anova(m1)</code> in R, <code>m1.wald_test_terms(scalar=True)</code> in Python), and neither is preferable. Comparing models is more general, because the models can differ by several terms at once. For example, to test whether the medicines have any effect at all, in men or in women, we could compare <code>m1</code> to a model without <code>medicine</code> (<code>attacks ~ sex</code>).</p>
 <p><small><span class="text-grey">Here, the <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> of <code>Anova(m1)</code> is slightly different <span class="text-nowrap">(<span class="math inline">\(p = 0.0119\)</span>),</span> because it does not re-estimate the dispersion parameter for the smaller model. For Poisson and binomial models, it is identical. Python’s <code>wald_test_terms</code> uses another approximation (a Wald test), so its <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> differs as well.</span></small></p>
 </div>
 </div>
@@ -1036,7 +1031,7 @@ m3  5 885.9984</code></pre>
 </div>
 <p>AIC is lowest for <code>m3</code>. We therefore expect the lung function test and the questionnaire together to predict the attacks of new patients best, even though this model has the most parameters. Compared to the questionnaire alone, the AIC of <code>m3</code> is 4.2 lower. That is enough to prefer <code>m3</code>. BIC is only 0.9 lower, because its penalty for the extra parameter is larger <span class="text-nowrap">(<span class="math inline">\(\log (200) \approx 5.3\)</span></span> instead of <span class="text-nowrap"><span class="math inline">\(2\)</span>).</span> By BIC, we would therefore choose the questionnaire alone. We follow AIC, because the goal is prediction.</p>
 <p>A likelihood ratio test would not answer this question. It could compare <code>m2</code> to <code>m3</code>, but that tests whether lung function has an effect when the questionnaire is already in the model <span class="text-nowrap">(<span class="math inline">\(p = 0.0130\)</span>).</span> It does not show which of the three options predicts best.</p>
-<p>Only the differences between models of the same outcome have a meaning, not the values themselves. A low AIC therefore does not show that a model predicts <em>well</em>. That requires a separate test set or cross-validation (see <a href="#goal-prediction">Prediction</a>).</p>
+<p>Only the differences between models of the same outcome have a meaning, not the values themselves. A low AIC therefore does not show that a model predicts <em>well</em>. That requires a separate test set or cross-validation.</p>
 </div>
 </div>
 </div>
@@ -1080,7 +1075,7 @@ m3  5 885.9984</code></pre>
 </tbody>
 </table>
 <p>None of these are wrong, because they answer different questions. The planned question was whether the effect of treatment differs between men and women. The likelihood ratio test answers that question, so its conclusion stands. BIC prefers the model without interaction by only 1.8, which is too small a difference to draw conclusions from. It does not show that there is no interaction.</p>
-<p>What you should not do is try all three and report the one that supports your hypothesis. This raises the false positive rate, as does trying several models (see <a href="#sec-data-driven" class="quarto-xref"><span>Section 6.4</span></a>).</p>
+<p>What you should not do is try all three and report the one that supports your hypothesis. This raises the false positive rate, as does trying several models.</p>
 </div>
 </div>
 </div>
@@ -1127,11 +1122,11 @@ m3  5 885.9984</code></pre>
 </dd>
 <dt>“Model selection finds the best model.”</dt>
 <dd>
-<p>Goodness-of-fit does not show the role of a variable. If light reduces caterpillars by attracting bats, every measure prefers a model with bat activity measured during the experiment. Yet that variable is a <em>mediator</em>, and including it hides the effect of interest (see <a href="#mediation">Mediator</a>).</p>
+<p>Goodness-of-fit does not show the role of a variable. If light reduces caterpillars by attracting bats, every measure prefers a model with bat activity measured during the experiment. Yet that variable is a <a href="#mediation">mediator</a>, and including it hides the effect of interest.</p>
 </dd>
 <dt>“Multiple testing correction can account for model selection.”</dt>
 <dd>
-That works only if every candidate model gives a valid test of the same hypothesis, which is rarely the case. A Poisson model of overdispersed counts, for instance, gives too many false positives, and halving <span class="math inline">\(\alpha\)</span> does not fix that <span class="citation" data-cites="horton2007"><a href="references.html#ref-horton2007" role="doc-biblioref">[28]</a></span>. With and without the interaction <code>x1:x2</code>, the coefficient of <code>x1</code> is not even the same effect. With the interaction, it is the effect of <code>x1</code> where <code>x2</code> is zero (see <a href="interaction.html#summary-interaction">Interaction</a>). Methods that do account for the choice of model exist <span class="citation" data-cites="berk2013 harrell2015"><a href="references.html#ref-berk2013" role="doc-biblioref">[29]</a>, <a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>, but they are beyond the scope of this book.
+That works only if every candidate model gives a valid test of the same hypothesis, which is rarely the case. A Poisson model of overdispersed counts, for instance, gives too many false positives, and halving <span class="math inline">\(\alpha\)</span> does not fix that <span class="citation" data-cites="horton2007"><a href="references.html#ref-horton2007" role="doc-biblioref">[28]</a></span>. With and without the interaction <code>x1:x2</code>, the coefficient of <code>x1</code> is not even the same effect. With the interaction, it is the effect of <code>x1</code> where <code>x2</code> is zero. Methods that do account for the choice of model exist <span class="citation" data-cites="berk2013 harrell2015"><a href="references.html#ref-berk2013" role="doc-biblioref">[29]</a>, <a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>, but are beyond the scope of this book.
 </dd>
 </dl>
 </div>
@@ -1144,7 +1139,7 @@ That works only if every candidate model gives a valid test of the same hypothes
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict">Prediction</span></p>
 </div>
 <p>There is a limit to how many parameters you can estimate with a given effective sample size: A rough guideline is 10–20 observations per estimated coefficient for continuous outcomes, and 10–20 events of the minority group per coefficient for binary outcomes <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>.</p>
-<p>Without more advanced techniques, like regularization, a model that has too many parameters relative to the effective sample size will <strong>overfit</strong>. It describes the <em>sample</em> well, but generalizes poorly to its <em>population</em>. Conversely, a model that is too simple for the pattern in the data will <strong>underfit</strong>:</p>
+<p>Without more advanced techniques, like regularization, a model that has too many parameters relative to the effective sample size will <strong>overfit</strong>. It describes the <em>sample</em> well, but generalizes poorly to its <em>population</em>. Conversely, a model that is too simple will <strong>underfit</strong>:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-overfit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three scatter plots of the same 30 points, which first rise and then fall as x increases. Left, underfit (linear): a straight rising line that misses the curve. Middle, good fit (quadratic): a smooth curve that rises and falls with the points. Right, overfit (15th degree): a wiggly curve that passes close to every point, with deep dips between them.">
@@ -1174,7 +1169,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 </div>
 </div>
-<p>For prediction and exploration, cross-validation estimates where that balance lies, and AIC provides a quick approximation. For inference, any data-driven optimization invalidates the results if not accounted for (see the <a href="#sec-data-driven">previous section</a>). If the effective sample size cannot support the intended model complexity, collect more observations, or reduce the number of parameters <em>without</em> using the outcome.</p>
+<p>For prediction and exploration, cross-validation estimates where that balance lies, and AIC provides a quick approximation. For inference, any data-driven optimization invalidates the results if not accounted for (see the previous section). If the effective sample size cannot support the intended model complexity, collect more observations, or reduce the number of parameters <em>without</em> using the outcome.</p>
 <p>Interactions are more ‘expensive’ to estimate. In a balanced design with two groups for each variable, the standard error of an interaction is twice that of a main effect, so estimating it equally precisely takes four times as many observations.</p>
 <p>Explanatory variables that carry largely the same information are called colinear.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> The model can hardly separate their effects, and their standard errors grow very large <span class="citation" data-cites="harrell2015"><a href="references.html#ref-harrell2015" role="doc-biblioref">[30]</a></span>. In the extreme case, one variable is the sum of others: body weight is the sum of fat-free mass and fat mass. Hence, a model cannot estimate all three (R reports <code>NA</code> for one of them; Python <a href="https://www.statsmodels.org/stable/pitfalls.html#rank-deficient-exog-perfect-multicollinearity">splits the effect</a> without an error).</p>
 <div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Also collinear, or multicollinear, which all have the same meaning.<br>See: <a href="https://stats.stackexchange.com/q/316213/176202">stats.stackexchange.com/q/316213</a></p></div></div><p>If confounders are <em>perfectly</em> colinear, one of them can be safely left out, because the others carry the same information. Otherwise, imperfect colinearity among confounders is no reason to remove any of them. It widens only their <em>own</em> confidence intervals, not that of the variable of interest, whereas removing a confounder can bias the estimate of interest. There are better ways than including strongly colinear confounders as is, such as combining them without using the outcome.</p>
