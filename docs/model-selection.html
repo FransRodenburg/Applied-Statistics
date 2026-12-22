@@ -108,6 +108,8 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-6bf2b725154324919a3f09438271368f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -511,7 +513,10 @@ window.Quarto = {
   <li><a href="#comparing-models" id="toc-comparing-models" class="nav-link" data-scroll-target="#comparing-models"><span class="header-section-number">6.3</span> Measures for comparing models</a></li>
   <li><a href="#sec-data-driven" id="toc-sec-data-driven" class="nav-link" data-scroll-target="#sec-data-driven"><span class="header-section-number">6.4</span> Effect of data-driven selection on <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> &amp; estimates</a></li>
   <li><a href="#sample-size" id="toc-sample-size" class="nav-link" data-scroll-target="#sample-size"><span class="header-section-number">6.5</span> Parameters vs.&nbsp;sample size</a></li>
-  <li><a href="#quiz" id="toc-quiz" class="nav-link" data-scroll-target="#quiz">Quiz</a></li>
+  <li><a href="#quiz" id="toc-quiz" class="nav-link" data-scroll-target="#quiz">Quiz</a>
+  <ul class="collapse">
+  <li><a href="#interactive-app" id="toc-interactive-app" class="nav-link" data-scroll-target="#interactive-app">Interactive app</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -632,7 +637,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A study can have several goals. For example, in clinical science, it is not uncommon to have a primary outcome with a planned, preregistered analysis, and subgroup analyses with looser rules, because these are considered exploratory. Decide in advance which analysis serves which goal, because valid choices for one goal can invalidate the results for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>. Inference is the most restrictive of the three: Changing the model based on the outcome can bias the conclusion, which raises the question of how to choose the model in advance.</p>
+<p>A study can have several goals. For example, in clinical science, it is not uncommon to have a primary outcome with a planned, preregistered analysis, and subgroup analyses with looser rules, because these are considered exploratory. Decide in advance which analysis serves which goal, because valid choices for one goal can invalidate the results for another <span class="citation" data-cites="shmueli2010"><a href="references.html#ref-shmueli2010" role="doc-biblioref">[1]</a></span>.</p>
+<p>Inference is the most restrictive of the three: Changing the model based on the outcome can bias the conclusion, which raises the question of how to choose the model in advance.</p>
 </section>
 <section id="in-advance" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="in-advance"><span class="header-section-number">6.2</span> Choosing the model in advance</h2>
@@ -1035,7 +1041,7 @@ m3  5 885.9984</code></pre>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
+<div id="measures-disagree" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1305,6 +1311,11 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 </div>
 </div>
 </div>
+<section id="interactive-app" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="interactive-app">Interactive app</h3>
+<p>Practice the concepts covered in this chapter:</p>
+<p><a href="https://fransrodenburg.github.io/Applied-Statistics/apps/model-selection/" class="btn btn-outline-concept no-external-icon" role="button" target="_blank" rel="noreferrer noopener">Model selection app <i class="fa-solid fa-external-link" aria-label="external-link"></i></a></p>
+<p><small><span class="text-grey">This app runs in your browser. The first time, your browser downloads about 50 MB, which can take a minute or more.</span></small></p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
@@ -1399,6 +1410,7 @@ Figure&nbsp;6.6: Prediction error against model complexity. With too few paramet
 <div class="csl-left-margin">[30] </div><div class="csl-right-inline">F. E. Harrell, <em>Regression modeling strategies: With applications to linear models, logistic and ordinal regression, and survival analysis</em>, 2nd ed. Cham: Springer, 2015.</div>
 </div>
 </div>
+</section>
 </section>
 
 
