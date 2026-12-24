@@ -1066,17 +1066,17 @@ m3  5 885.9984</code></pre>
 <tr class="odd">
 <td>Likelihood ratio test</td>
 <td><span class="math inline">\(p = 0.0133\)</span></td>
-<td>with interaction</td>
+<td>interaction</td>
 </tr>
 <tr class="even">
 <td>AIC</td>
-<td>850.2 without, 845.6 with</td>
-<td>with interaction</td>
+<td>main effects: 850.2<br>interaction: 845.6</td>
+<td>interaction</td>
 </tr>
 <tr class="odd">
 <td>BIC</td>
-<td>866.2 without, 868.0 with</td>
-<td>without interaction</td>
+<td>main effects: 866.2<br>interaction: 868.0</td>
+<td>main effects</td>
 </tr>
 </tbody>
 </table>
@@ -1092,7 +1092,7 @@ m3  5 885.9984</code></pre>
 <p><span class="goal-label">Applies to:</span> <span class="goal goal-infer">Inference</span> <span class="goal goal-explore">Exploration</span> <span class="goal goal-predict goal-off" aria-hidden="true">Prediction</span></p>
 </div>
 <p>If the analysis is based on the data,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> the false positive rate is no longer guaranteed to be <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="gelmanloken2014"><a href="references.html#ref-gelmanloken2014" role="doc-biblioref">[21]</a></span>. The effect can be large: A simulation study found that deciding whether and how to include just <em>one</em> explanatory variable, and reporting whichever choice gave a significant result, raised the false positive rate from 5% to 12% <span class="citation" data-cites="simmons2011"><a href="references.html#ref-simmons2011" role="doc-biblioref">[22]</a></span>. Confidence intervals become too narrow, and the effects that are selected are estimated too far from zero, because an effect is more likely to be selected when the sample exaggerates it <span class="citation" data-cites="whittingham2006 heinze2018"><a href="references.html#ref-heinze2018" role="doc-biblioref">[7]</a>, <a href="references.html#ref-whittingham2006" role="doc-biblioref">[23]</a></span>. Common ways of choosing the model by the data:</p>
-<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;As opposed to chosen based on the research question, primary outcome and study design.</p></div></div><div class="tabset-margin-container"></div><div class="panel-tabset">
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;As opposed to chosen based on the research question, type of primary outcome and study design.</p></div></div><div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Selecting terms</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Simplifying after a check</a></li></ul>
 <div class="tab-content">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
