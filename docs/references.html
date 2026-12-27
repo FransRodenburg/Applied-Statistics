@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>References – Applied Statistics</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -58,19 +52,18 @@ div.csl-indent {
 <link href="./model-selection.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-29a84dff168effbb1abebb2fcaba6d23.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-c8117e58454e59b45209598d1295adbd.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6bf2b725154324919a3f09438271368f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-ff82321d82d022419966b3fd2cc496f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-04dc20ae7bde18193b07d83181983972.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aeae2e97056cf577ab33b3e767803a4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-04dc20ae7bde18193b07d83181983972.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -103,7 +96,7 @@ div.csl-indent {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -126,7 +119,6 @@ div.csl-indent {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -156,19 +148,13 @@ div.csl-indent {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -263,7 +249,6 @@ div.csl-indent {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -273,7 +258,6 @@ div.csl-indent {
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
-      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -287,13 +271,13 @@ div.csl-indent {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -304,12 +288,12 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Applied Statistics</a> 
         <div class="sidebar-tools-main">
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -329,12 +313,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./probability-distributions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label"><span class="text-1f78b4"><i class="fas fa-dice"></i></span> Probability Distributions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: <span class=&quot;text-1f78b4&quot;><i class=&quot;fas fa-dice&quot;></i></span> Probability Distributions">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+ <span class="menu-text"><span class="text-1f78b4"><i class="fas fa-dice"></i></span> Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./normal-distribution.html" class="sidebar-item-text sidebar-link">
@@ -364,12 +348,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./simple-linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-2-label"><span class="text-33a02c"><i class="fas fa-chart-line"></i></span> Simple Linear Regression</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: <span class=&quot;text-33a02c&quot;><i class=&quot;fas fa-chart-line&quot;></i></span> Simple Linear Regression">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+ <span class="menu-text"><span class="text-33a02c"><i class="fas fa-chart-line"></i></span> Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./LM.html" class="sidebar-item-text sidebar-link">
@@ -387,12 +371,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./multiple-linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label"><span class="text-33a02c"><i class="fas fa-layer-group"></i></span> Multiple Linear Regression</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: <span class=&quot;text-33a02c&quot;><i class=&quot;fas fa-layer-group&quot;></i></span> Multiple Linear Regression">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+ <span class="menu-text"><span class="text-33a02c"><i class="fas fa-layer-group"></i></span> Multiple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./categorical-variables.html" class="sidebar-item-text sidebar-link">
@@ -434,7 +418,7 @@ div.csl-indent {
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -469,15 +453,15 @@ pp. 694–699, Nov. 2015.</div>
 </div>
 <div id="ref-duan1983" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div><div class="csl-right-inline">N.
-Duan, <span>“Smearing estimate: A nonparametric retransformation
-method,”</span> <em>Journal of the American Statistical
-Association</em>, vol. 78, no. 383, pp. 605–610, Sept. 1983, doi: <a href="https://doi.org/10.1080/01621459.1983.10478017">10.1080/01621459.1983.10478017</a>.</div>
+Duan, <span>“Smearing Estimate: A Nonparametric Retransformation
+Method,”</span> <em>Journal of the American Statistical
+Association</em>, vol. 78, no. 383, pp. 605–610, Sep. 1983, doi: <a href="https://doi.org/10.1080/01621459.1983.10478017">10.1080/01621459.1983.10478017</a>.</div>
 </div>
 <div id="ref-hung2017" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div><div class="csl-right-inline">M.
 Hung, J. Bounsanga, and M. W. Voss, <span>“Interpretation of
 correlations in clinical research,”</span> <em>Postgraduate
-Medicine</em>, vol. 129, no. 8, pp. 902–906, Sept. 2017, doi: <a href="https://doi.org/10.1080/00325481.2017.1383820">10.1080/00325481.2017.1383820</a>.</div>
+Medicine</em>, vol. 129, no. 8, pp. 902–906, Sep. 2017, doi: <a href="https://doi.org/10.1080/00325481.2017.1383820">10.1080/00325481.2017.1383820</a>.</div>
 </div>
 <div id="ref-Aggarwal2016" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div><div class="csl-right-inline">P.
@@ -495,7 +479,7 @@ Data Science Journal</em>, vol. 14, no. 1, pp. 88–92, Dec. 2020, doi: <a href=
 <div class="csl-left-margin">[6] </div><div class="csl-right-inline">A.
 Carr, C. Diener, N. S. Baliga, and S. M. Gibbons, <span>“Use and abuse
 of correlation analyses in microbial ecology,”</span> <em>The ISME
-Journal</em>, vol. 13, no. 11, pp. 2647–2655, June 2019, doi: <a href="https://doi.org/10.1038/s41396-019-0459-z">10.1038/s41396-019-0459-z</a>.</div>
+Journal</em>, vol. 13, no. 11, pp. 2647–2655, Jun. 2019, doi: <a href="https://doi.org/10.1038/s41396-019-0459-z">10.1038/s41396-019-0459-z</a>.</div>
 </div>
 <div id="ref-dunn2018" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div><div class="csl-right-inline">C.
@@ -506,8 +490,8 @@ Sciences</em>, vol. 115, no. 3, Jan. 2018, doi: <a href="https://doi.org/10.1073
 </div>
 <div id="ref-galarraga2016" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div><div class="csl-right-inline">V.
-Galarraga and P. Boffetta, <span>“Coffee drinking and risk of lung
-cancer<span></span>a meta-analysis,”</span> <em>Cancer Epidemiology,
+Galarraga and P. Boffetta, <span>“Coffee Drinking and Risk of Lung
+Cancer<span></span>A Meta-Analysis,”</span> <em>Cancer Epidemiology,
 Biomarkers &amp; Prevention</em>, vol. 25, no. 6, pp. 951–957, May 2016,
 doi: <a href="https://doi.org/10.1158/1055-9965.epi-15-0727">10.1158/1055-9965.epi-15-0727</a>.</div>
 </div>
@@ -522,48 +506,48 @@ nephrolithotomy, and extracorporeal shockwave lithotripsy.”</span>
 <div class="csl-left-margin">[10] </div><div class="csl-right-inline">K.
 A. Guertin, N. D. Freedman, E. Loftfield, B. I. Graubard, N. E.
 Caporaso, and R. Sinha, <span>“Coffee consumption and incidence of lung
-cancer in the NIH-AARP diet and health study,”</span> <em>International
-Journal of Epidemiology</em>, vol. 45, no. 3, pp. 929–939, June 2015,
+cancer in the NIH-AARP Diet and Health Study,”</span> <em>International
+Journal of Epidemiology</em>, vol. 45, no. 3, pp. 929–939, Jun. 2015,
 doi: <a href="https://doi.org/10.1093/ije/dyv104">10.1093/ije/dyv104</a>.</div>
 </div>
 <div id="ref-jin2024" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[11] </div><div class="csl-right-inline">S.
-Jin and Y. Je, <span>“Coffee consumption and risk of lung cancer: A
-meta-analysis of prospective cohort studies,”</span> <em>Nutrition and
+Jin and Y. Je, <span>“Coffee Consumption and Risk of Lung Cancer: A
+Meta-Analysis of Prospective Cohort Studies,”</span> <em>Nutrition and
 Cancer</em>, vol. 76, no. 7, pp. 552–562, May 2024, doi: <a href="https://doi.org/10.1080/01635581.2024.2348219">10.1080/01635581.2024.2348219</a>.</div>
 </div>
 <div id="ref-ngamwong2015" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[12] </div><div class="csl-right-inline">Y.
-Ngamwong <em>et al.</em>, <span>“Additive synergism between asbestos and
-smoking in lung cancer risk: A systematic review and
-meta-analysis,”</span> <em>PLOS ONE</em>, vol. 10, no. 8, p. e0135798,
+Ngamwong <em>et al.</em>, <span>“Additive Synergism between Asbestos and
+Smoking in Lung Cancer Risk: A Systematic Review and
+Meta-Analysis,”</span> <em>PLOS ONE</em>, vol. 10, no. 8, p. e0135798,
 Aug. 2015, doi: <a href="https://doi.org/10.1371/journal.pone.0135798">10.1371/journal.pone.0135798</a>.</div>
 </div>
 <div id="ref-olsson2017" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[13] </div><div class="csl-right-inline">A.
-C. Olsson <em>et al.</em>, <span>“Exposure<span></span>response analyses
-of asbestos and lung cancer subtypes in a pooled analysis of
-case<span></span>control studies,”</span> <em>Epidemiology</em>, vol.
+C. Olsson <em>et al.</em>, <span>“Exposure<span></span>Response Analyses
+of Asbestos and Lung Cancer Subtypes in a Pooled Analysis of
+Case<span></span>Control Studies,”</span> <em>Epidemiology</em>, vol.
 28, no. 2, pp. 288–299, Mar. 2017, doi: <a href="https://doi.org/10.1097/ede.0000000000000604">10.1097/ede.0000000000000604</a>.</div>
 </div>
 <div id="ref-klebe2019" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[14] </div><div class="csl-right-inline">S.
 Klebe, J. Leigh, D. W. Henderson, and M. Nurminen, <span>“Asbestos,
-smoking and lung cancer: An update,”</span> <em>International Journal of
+Smoking and Lung Cancer: An Update,”</span> <em>International Journal of
 Environmental Research and Public Health</em>, vol. 17, no. 1, p. 258,
 Dec. 2019, doi: <a href="https://doi.org/10.3390/ijerph17010258">10.3390/ijerph17010258</a>.</div>
 </div>
 <div id="ref-wasserstein2016" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[15] </div><div class="csl-right-inline">R.
-L. Wasserstein and N. A. Lazar, <span>“The ASA statement on
-<span><em>p</em></span> -values: Context, process, and purpose,”</span>
+L. Wasserstein and N. A. Lazar, <span>“The ASA Statement on
+<span><em>p</em></span> -Values: Context, Process, and Purpose,”</span>
 <em>The American Statistician</em>, vol. 70, no. 2, pp. 129–133, Apr.
 2016, doi: <a href="https://doi.org/10.1080/00031305.2016.1154108">10.1080/00031305.2016.1154108</a>.</div>
 </div>
 <div id="ref-greenland2016" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[16] </div><div class="csl-right-inline">S.
-Greenland <em>et al.</em>, <span>“Statistical tests, p values,
-confidence intervals, and power: A guide to misinterpretations,”</span>
+Greenland <em>et al.</em>, <span>“Statistical tests, P values,
+confidence intervals, and power: a guide to misinterpretations,”</span>
 <em>European Journal of Epidemiology</em>, vol. 31, no. 4, pp. 337–350,
 Apr. 2016, doi: <a href="https://doi.org/10.1007/s10654-016-0149-3">10.1007/s10654-016-0149-3</a>.</div>
 </div>
@@ -575,8 +559,8 @@ Society Open Science</em>, vol. 1, no. 3, p. 140216, Nov. 2014, doi: <a href="ht
 </div>
 <div id="ref-ioannidis2005" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[18] </div><div class="csl-right-inline">J.
-P. A. Ioannidis, <span>“Why most published research findings are
-false,”</span> <em>PLoS Medicine</em>, vol. 2, no. 8, p. e124, Aug.
+P. A. Ioannidis, <span>“Why Most Published Research Findings Are
+False,”</span> <em>PLoS Medicine</em>, vol. 2, no. 8, p. e124, Aug.
 2005, doi: <a href="https://doi.org/10.1371/journal.pmed.0020124">10.1371/journal.pmed.0020124</a>.</div>
 </div>
 <div id="ref-altman1995" class="csl-entry" role="listitem">
@@ -587,22 +571,22 @@ is not evidence of absence,”</span> <em>BMJ</em>, vol. 311, no. 7003, p.
 </div>
 <div id="ref-gelman2006" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[20] </div><div class="csl-right-inline">A.
-Gelman and H. Stern, <span>“The difference between
-<span>“</span>significant<span>”</span> and <span>“</span>not
-significant<span>”</span> is not itself statistically
-significant,”</span> <em>The American Statistician</em>, vol. 60, no. 4,
+Gelman and H. Stern, <span>“The Difference Between
+<span>“</span>Significant<span>”</span> and <span>“</span>Not
+Significant<span>”</span> is not Itself Statistically
+Significant,”</span> <em>The American Statistician</em>, vol. 60, no. 4,
 pp. 328–331, Nov. 2006, doi: <a href="https://doi.org/10.1198/000313006x152649">10.1198/000313006x152649</a>.</div>
 </div>
 <div id="ref-gelman2014" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[21] </div><div class="csl-right-inline">A.
-Gelman and J. Carlin, <span>“Beyond power calculations,”</span>
+Gelman and J. Carlin, <span>“Beyond Power Calculations,”</span>
 <em>Perspectives on Psychological Science</em>, vol. 9, no. 6, pp.
 641–651, Nov. 2014, doi: <a href="https://doi.org/10.1177/1745691614551642">10.1177/1745691614551642</a>.</div>
 </div>
 <div id="ref-nieuwenhuis2011" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[22] </div><div class="csl-right-inline">S.
 Nieuwenhuis, B. U. Forstmann, and E.-J. Wagenmakers, <span>“Erroneous
-analyses of interactions in neuroscience: A problem of
+analyses of interactions in neuroscience: a problem of
 significance,”</span> <em>Nature Neuroscience</em>, vol. 14, no. 9, pp.
 1105–1107, Aug. 2011, doi: <a href="https://doi.org/10.1038/nn.2886">10.1038/nn.2886</a>.</div>
 </div>
@@ -772,8 +756,8 @@ doi: <a href="https://doi.org/10.1371/journal.pmed.0040296">10.1371/journal.pmed
 </div>
 <div id="ref-ich1998" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[49] </div><div class="csl-right-inline">International Conference on Harmonisation,
-<span>“<span>ICH</span> topic E9: Statistical principles for clinical
-trials,”</span> European Medicines Agency, CPMP/ICH/363/96, Sept. 1998.
+<span>“<span>ICH</span> Topic E9: Statistical Principles for Clinical
+Trials,”</span> European Medicines Agency, CPMP/ICH/363/96, Sep. 1998.
 Available: <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e-9-statistical-principles-clinical-trials-step-5_en.pdf">https://www.ema.europa.eu/en/documents/scientific-guideline/ich-e-9-statistical-principles-clinical-trials-step-5_en.pdf</a></div>
 </div>
 <div id="ref-cawley2010" class="csl-entry" role="listitem">
@@ -801,90 +785,175 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
 
 </main> <!-- /main -->
 <style>
+
 .dm-scheme .dm-btn { color: inherit; padding: 0 0.25rem; border: 0; background: none; line-height: 1; }
+
 .dm-scheme .dropdown-item.active { font-weight: 700; }
+
 </style>
+
 <script>
+
 // Dark mode (darkmode/darkmode.md, Phase 2): a Light / Dark / System menu in place of
+
 // Quarto's two-state toggle (D5), and webR editors that follow dark mode on page load.
+
 (function () {
+
   // webR editors are created light and switch only when the body class changes, so on a
+
   // page that loads in dark mode they would stay light. Set the dark editor theme after
+
   // each editor is created. (The extension's updateMonacoEditorTheme() lives in a module
+
   // script and cannot be called from here; Monaco's theme applies to all editors.)
+
   if (document.getElementById("qwebr-monaco-editor-init")) {
+
     var t = 0;
+
     var id = setInterval(function () {
+
       var me = window.monaco && window.monaco.editor;
+
       if (!me && ++t < 480) return;
+
       clearInterval(id);
+
       if (!me) return;
+
       var fix = function () { if (document.body.classList.contains("quarto-dark")) me.setTheme("vs-dark"); };
+
       me.onDidCreateEditor(function () { setTimeout(fix, 0); });
+
       fix();
+
     }, 250);
+
   }
 
+
+
   // Menu. Uses the storage key, its values "default" (light) and "alternate" (dark), and two
+
   // names from Quarto's page template (quarto-html-before-body.ejs, Quarto 1.7.32):
+
   // toggleColorMode and localAlternateSentinel. Without them, the built-in toggle stays.
+
   var K = "quarto-color-scheme";
+
   var ok = false;
+
   try { ok = typeof toggleColorMode === "function" && typeof localAlternateSentinel === "string"; } catch (e) {}
+
   var toggles = document.querySelectorAll(".quarto-color-scheme-toggle");
+
   if (!ok || !toggles.length) return;
+
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
+
   var icon = { light: "bi-sun", dark: "bi-moon", system: "bi-circle-half" };
+
   var name = { light: "Light", dark: "Dark", system: "System" };
+
   function stored() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+
   function choice() { var s = stored(); return s === "alternate" ? "dark" : s === "default" ? "light" : "system"; }
+
   function show() {
+
     var c = choice();
+
     document.querySelectorAll(".dm-scheme").forEach(function (m) {
+
       var b = m.querySelector(".dm-btn");
+
       b.querySelector("i").className = "bi " + icon[c];
+
       b.setAttribute("aria-label", "Color scheme: " + name[c]);
+
       m.querySelectorAll(".dropdown-item").forEach(function (it) {
+
         var on = it.dataset.choice === c;
+
         it.classList.toggle("active", on);
+
         it.setAttribute("aria-checked", on ? "true" : "false");
+
       });
+
     });
+
   }
+
   function apply(dark) {
+
     localAlternateSentinel = dark ? "alternate" : "default";
+
     toggleColorMode(dark);
+
     show();
+
     window.dispatchEvent(new Event("resize"));
+
   }
+
   function set(c) {
+
     var dark = c === "dark" || (c === "system" && mq.matches);
+
     try { if (c === "system") localStorage.removeItem(K); else localStorage.setItem(K, dark ? "alternate" : "default"); } catch (e) {}
+
     apply(dark);
+
   }
+
   toggles.forEach(function (t) {
+
     var m = document.createElement("div");
+
     m.className = "dropdown dm-scheme d-inline-block";
+
     m.innerHTML = '<button class="dm-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Color scheme"><i class="bi"></i></button>' +
+
       '<ul class="dropdown-menu dropdown-menu-end" role="menu">' +
+
       ["light", "dark", "system"].map(function (c) {
+
         return '<li><button class="dropdown-item" type="button" role="menuitemradio" data-choice="' + c + '"><i class="bi ' + icon[c] + ' me-2"></i>' + name[c] + "</button></li>";
+
       }).join("") + "</ul>";
+
     m.querySelectorAll(".dropdown-item").forEach(function (it) { it.addEventListener("click", function () { set(it.dataset.choice); }); });
+
     t.insertAdjacentElement("afterend", m);
+
     t.style.display = "none";
+
   });
+
   // Under System, Quarto's own listener switches the page when the system setting changes.
+
   mq.addEventListener("change", show);
+
   // A choice made in another tab: apply it here without a reload (which would lose code typed in webR cells).
+
   window.addEventListener("storage", function (e) {
+
     if (e.key !== K && e.key !== null) return;
+
     var s = stored();
+
     apply(s === "alternate" || (s === null && mq.matches));
+
   });
+
   show();
+
 })();
+
 </script>
+
 <script>
 
 // Dark mode (darkmode/darkmode.md, Phase 3): in dark mode, each generated figure shows its
@@ -930,88 +999,171 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
 </script>
 
 <script>
+
 // Links to a tab or a collapsed callout, or to anything inside one that is not open: opens it, then
+
 // scrolls to the target. See README.md, "Links to tabs".
+
 (function () {
+
   function show() {
+
     try {
+
       var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+
       if (!el) return;
+
       var panes = [], p = el.closest(".tab-pane");
+
       while (p) { panes.unshift(p); p = p.parentElement.closest(".tab-pane"); }
+
       var shut = [], c = el.classList.contains("callout") ? el.querySelector(":scope > .callout-collapse") : el.closest(".callout-collapse");
+
       while (c) { if (!c.classList.contains("show")) shut.unshift(c); c = c.parentElement.closest(".callout-collapse"); }
+
       if (!panes.length && !shut.length) return;
+
       panes.forEach(function (p) {
+
         var tab = document.getElementById(p.id + "-tab");
+
         if (tab && !p.classList.contains("active")) tab.click();
+
       });
+
       var to = el.classList.contains("tab-anchor") ? el.closest(".panel-tabset") || el : el;
+
       setTimeout(function () {
+
         if (!shut.length) { to.scrollIntoView(); return; }
+
         // Scroll before opening, so that callout-accordion.html keeps the opened callout in place
+
         var inside = !(shut.length === 1 && el.classList.contains("callout"));
+
         (inside ? shut[0].closest(".callout") : el).scrollIntoView({ behavior: "instant" });
+
         shut.forEach(function (s) {
+
           var h = s.closest(".callout").querySelector(":scope > .callout-header");
+
           if (h) h.click();
+
         });
+
         if (inside) setTimeout(function () { el.scrollIntoView({ behavior: "instant" }); }, 600);
+
       }, 0);
+
     } catch (e) {}
+
   }
+
   window.addEventListener("load", show);
+
   window.addEventListener("hashchange", show);
+
   document.addEventListener("click", function (e) {
+
     var a = e.target.closest ? e.target.closest("a[href]") : null;
+
     if (a && a.hash && a.hash === location.hash && a.pathname === location.pathname) setTimeout(show, 0);
+
   });
+
 })();
+
 </script>
+
 <script>
+
 // Pauses YouTube videos in a tab or callout when it closes. See README.md, "Videos pause when hidden".
+
 (function () {
+
   function pause(el) {
+
     if (!el) return;
+
     el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+
       try {
+
         f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
+
       } catch (e) {}
+
     });
+
   }
+
   document.addEventListener("hide.bs.tab", function (e) {
+
     pause(document.getElementById(e.target.getAttribute("aria-controls")));
+
   });
+
   document.addEventListener("hide.bs.collapse", function (e) {
+
     pause(e.target);
+
   });
+
 })();
+
 </script>
+
 <script>
+
 // Video tabsets reopen on the tab the reader last opened. See README.md, "Video tabs remembered".
+
 (function () {
+
   var sets = [].filter.call(document.querySelectorAll(".panel-tabset"), function (ts) {
+
     return ts.querySelector(":scope > .tab-content > .tab-pane > .quarto-video");
+
   });
+
   function tabs(ts) { return [].slice.call(ts.querySelectorAll(":scope > .nav-tabs .nav-link")); }
+
   function key(i) { return "video-tab:" + location.pathname + ":" + i; }
+
   var target = null;
+
   try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+
   sets.forEach(function (ts, i) {
+
     try {
+
       if (target && ts.contains(target)) return;
+
       var tab = tabs(ts)[localStorage.getItem(key(i))];
+
       if (tab && !tab.classList.contains("active")) tab.click();
+
     } catch (e) {}
+
   });
+
   document.addEventListener("shown.bs.tab", function (e) {
+
     try {
+
       var i = sets.indexOf(e.target.closest(".panel-tabset"));
+
       if (i >= 0) localStorage.setItem(key(i), tabs(sets[i]).indexOf(e.target));
+
     } catch (e) {}
+
   });
+
 })();
+
 </script>
+
 <script>
 
 // Collapsible callouts in a div with class accordion-callouts: opening one closes the others. See README.md, "Callout accordions".
@@ -1063,84 +1215,80 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
 </script>
 
 <script>
+
 // Prefetching of the apps' files (apps-src/README.md, "Prefetching").
+
 (function () {
+
   function go(u, pr) {
+
     fetch(u).then(function (r) { return r.json(); }).then(function (f) {
+
       var i = 0;
+
       function next() {
+
         if (i >= f.length) return;
+
         fetch(new URL(f[i++], u), { priority: pr }).then(function (r) {
+
           var d = r.body.getReader();
+
           return (function pump() { return d.read().then(function (c) { if (!c.done) return pump(); }); })();
+
         }).catch(function () {}).then(next);
+
       }
+
       next(); next(); next();
+
     }).catch(function () {});
+
   }
+
   try {
+
     if (/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname)) {
+
       if (navigator.userAgentData) go(new URL("../prefetch.json", location.href), "auto");
+
       return;
+
     }
+
     var a = Array.prototype.find.call(document.querySelectorAll("a[href]"), function (x) {
+
       return x.origin === location.origin && /\/apps\/[^\/]+\/$/.test(x.pathname);
+
     });
+
     if (!a || !matchMedia("(pointer: fine)").matches || (navigator.connection && navigator.connection.saveData)) return;
+
     var u = new URL("../prefetch.json", a.href);
+
     var t = function () { setTimeout(function () { go(u, "low"); }, 30000); };
+
     if (document.readyState === "complete") t(); else addEventListener("load", t);
+
   } catch (e) {}
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1192,14 +1340,13 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1219,8 +1366,7 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1229,71 +1375,10 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
             // default icon
             link.classList.add("external");
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1307,7 +1392,6 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1470,54 +1554,44 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1616,10 +1690,7 @@ the American Statistical Association</em>, vol. 90, no. 430, pp.
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./model-selection.html" class="pagination-link" aria-label="Model Selection">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model Selection</span></span>
