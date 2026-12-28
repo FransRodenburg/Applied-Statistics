@@ -1269,10 +1269,10 @@ week Var            0.272    0.146                                  </code></pre
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> of a mixed model are approximations. The quality of those approximations depends on the type of model, convergence and the number of groups that make up the random effect, not the total number of observations.</p>
+<p>The <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> of a mixed model are approximations. The quality of those approximations depends on the type of model, convergence and the number of groups that make up the random effect.</p>
 <ul>
 <li>By default, <code>glmmTMB</code> uses <span class="text-nowrap"><span class="math inline">\(z\)</span>-tests,</span> which assume many groups. With a limited number of groups, the resulting <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> are too small, especially for a treatment that is given per group.</li>
-<li>For a normal model, add <code>ddf = "satterthwaite"</code> to <code>summary()</code>, <code>Anova()</code> and <code>emmeans()</code>, for example <code>emmeans(model, ~ treatment, ddf = "satterthwaite")</code>. The degrees of freedom then reflect the number of groups.<br><small><span class="text-grey">This requires <code>glmmTMB</code> 1.1.15 or later. If <code>emmeans</code> reports <code>df = Inf</code>, it used a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test.</span></span></small></li>
+<li>Add <code>ddf = "satterthwaite"</code> to <code>summary()</code>, <code>Anova()</code> and <code>emmeans()</code>, for example <code>emmeans(model, ~ treatment, ddf = "satterthwaite")</code>. The degrees of freedom then reflect the number of groups.<br><small><span class="text-grey">This requires <code>glmmTMB</code> 1.1.15 or later. If <code>emmeans</code> reports <code>df = Inf</code>, it used a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test.</span> For GLMMs, there are better alternatives.</span></small></li>
 </ul>
 <!-- Chapters 8 and 9, restore as the last item of the list above:
 - For Poisson and binomial mixed models, see [*$p$-values of a GLMM*](GLMM.qmd#glmm-p-values). -->
