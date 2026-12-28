@@ -1,0 +1,286 @@
+---
+title: "Tutorial - Random Intercept & Slope"
+author: "Dr. F.J. Rodenburg"
+format: html
+editor: visual
+---
+
+## Description
+
+Systolic blood pressure (mmHg) was measured in $12$ patients with chronic hypertension: once before they started taking a new drug, and then every week for $8$ weeks. How does their blood pressure change after starting the drug? *(Simulated data.)*
+
+## Dependencies
+
+If you use any packages, include them here, not where they are (first) used. This avoids multiple calls to the same package. You can add a short comment after each package explaining what it's used for.
+
+```{r}
+library("car")     # QQ-plots with confidence intervals
+library("DHARMa")  # Diagnostics for mixed models
+library("emmeans") # Means and comparisons at specific time points
+library("ggplot2") # Adjusting the plot produced by plot_model
+library("glmmTMB") # Mixed models
+library("sfsmisc") # Better plot axes
+library("sjPlot")  # Marginal effects plots
+library("viridis") # Color-blind friendly color palettes
+```
+
+## Reading the data
+
+Read the data and perform at least some data quality checks:
+
+- Do the dimensions (rows, columns) match what you expect? A common problem is when the delimiter is not recognized, in this case the number of columns.
+
+- Are numbers recognized as numeric?
+
+- Are categorical variables stored as `factor`, or `character`? In case of the latter, convert them to `factor`.
+
+- Are there any missing values? Any unrealistic values?
+
+```{r}
+DF <- read.csv("hypertension.csv")
+
+# Some simple data quality checks:
+dim(DF)
+str(DF)
+head(DF)
+summary(DF)
+```
+
+If you note anything interesting, write it down:
+
+- The dimensions of the data set are $108 \times 3$ as expected ($12$ patients with $9$ measurements each).
+
+- `Time` and `SBP` are numeric. Blood pressure ranges from $121.6$ to $160.2$ mmHg, which is plausible for patients with hypertension.
+
+- `Patient` is also stored as numeric, but it is actually a label. We can convert it to a `factor`, so R recognizes it as categorical:
+
+```{r}
+DF$Patient <- factor(DF$Patient)
+table(DF$Patient)
+```
+
+- Every patient was measured $9$ times, so there are no missing measurements.
+
+## Visualizing the data
+
+Measurements of the same patient belong together. To show this, we give each patient a color:
+
+```{r}
+cols <- viridis(12)
+plot(SBP ~ Time, data = DF,
+     axes = FALSE, pch = 16, col = cols[Patient],
+     xlab = "Time (weeks)", ylab = "Systolic blood pressure (mmHg)")
+eaxis(1)
+eaxis(2)
+```
+
+- Blood pressure decreases in every patient.
+
+- Some patients have a higher blood pressure than others, and this remains so over time.
+
+- The decrease is largest in the first weeks, and then levels off, so a straight line would not describe these data well.
+
+Let's see if a logarithmic axis results in an approximately linear relationship. The logarithm of $0$ does not exist, so we have to start counting from $1$ instead of $0$:
+
+```{r}
+plot(SBP ~ I(Time + 1), data = DF, log = "x",
+     axes = FALSE, pch = 16, col = cols[Patient],
+     xlab = "Time + 1 (weeks)", ylab = "Systolic blood pressure (mmHg)")
+axis(1, c(1, 2, 4, 8))
+eaxis(2)
+```
+
+- On this logarithmic axis, the decrease is close to a straight line for every patient, so we will use the logarithm of time.
+
+Note that $n=12$ is too high for any (color-blind-friendly or not) color scheme to allow each patient to be sufficiently visually distinct. Hence why I did not add any legend either. If you do want to show each patient's progression separately, I recommend using a small-multiple:
+
+```{r}
+par(mfrow = c(3, 4), mar = c(4, 4, 2, 2))
+
+for(i in 1:12){
+  plot(SBP ~ Time, data = DF[DF$Patient == i, ], axes = FALSE, pch = 16, 
+       xlim = range(DF$Time), ylim = range(DF$SBP),
+       xlab = "Time (weeks)", ylab = "Systolic blood pressure (mmHg)",
+       main = paste("Patient", i))
+  eaxis(1)
+  eaxis(2)
+}
+
+par(mfrow = c(1, 1), mar = c(5, 4, 4, 3) + 0.1)
+```
+
+Do not remove the `xlim` and `ylim` arguments in this case. They allow us to compare each patient's progression with the same axes to see, for instance, that patient 12 ends much higher than the rest.
+
+## Fitting the model
+
+Blood pressure is continuous with a more or less central tendency, so we can try an ordinary linear mixed model (LMM), which assumes conditional normality.
+
+The $108$ measurements are not independent, since measurements of the same patient are correlated. To account for this, we can include a random intercept for patient: `(1 | Patient)`.
+
+As shown in the plot, we will use a logarithmic effect of time. With base 2, the slope can be interpreted as the effect of doubling time. Adding `1` is necessary, because the logarithm of $0$ is undefined.
+
+```{r}
+LMM <- glmmTMB(SBP ~ log2(Time + 1) + (1 | Patient), data = DF, REML = TRUE)
+```
+
+This model assumes that blood pressure decreases equally fast in every patient. At the end of the analysis, I show how to relax that assumption by including a random slope.
+
+## Model diagnostics
+
+For mixed models, we can use the `DHARMa` package, just like for GLMs. With only $9$ different time points, it would draw a boxplot for each of them. Use `asFactor = FALSE` to get the usual quantile lines instead, which show non-linearity more clearly:
+
+```{r}
+set.seed(2024) # Makes the simulated residuals reproducible
+RQR <- simulateResiduals(LMM)
+plot(RQR, asFactor = FALSE)
+```
+
+- **QQ-plot**: The quantile residuals closely follow the red line, and none of the tests indicate problems. Note that the dispersion test has little meaning here, because overdispersion is not possible for a model with normally distributed errors.
+
+- **Residuals vs predicted**: The quantile lines are slightly curved. The lower one is marked red, and the combined test is significant as well, so the logarithm does not describe the decrease perfectly, but the deviation is small.
+
+By default, `DHARMa` compares the measurements of each patient to the line of that patient. These residuals do not show whether the random intercept is normally distributed, which the model also assumes. For that, we can use a separate QQ-plot:
+
+```{r}
+u <- ranef(LMM)$cond$Patient[["(Intercept)"]] # Estimated random intercept
+
+par(mfrow = c(1, 2))               # Two plots side by side
+qqPlot(residuals(LMM), pch = 16)   # QQ-plot of the residuals
+mtext("Residuals", 3, 0.25)
+qqPlot(u, pch = 16)                # QQ-plot of the random effect
+mtext("Random intercept", 3, 0.25)
+par(mfrow = c(1, 1))               # Restore the default
+```
+
+- **Residuals**: All residuals fall within the confidence band, and there is no clear discernible trend (e.g., S-shaped or curved), so there is little deviation from normality.
+
+- **Random intercept**: All $12$ patients fall within the confidence band. Keep in mind that a QQ-plot of only $12$ values cannot reveal much.
+
+Altogether, no serious deviations from the model assumptions were observed, so we can proceed to interpret the regression table.
+
+## Interpreting the model output
+
+With `ddf = "satterthwaite"`, the $p$-values take the number of patients into account:
+
+```{r}
+summary(LMM, ddf = "satterthwaite")
+```
+
+- **Random effects**: Patients differ with a standard deviation of $4.2$ mmHg. Within a patient, the measurements vary around the line with a standard deviation of only $0.92$ mmHg (`Residual`). This is what we saw in the plot: There are large differences between patients, but the measurements of each patient closely follow their own curve.
+
+- Below the random effects, you can see that the model counts $12$ patients (`groups: Patient, 12`), not $108$ independent observations.
+
+- **Fixed effects**: Before the start of the treatment, the estimated mean blood pressure is $150.9$ mmHg.
+
+- Doubling time decreases mean systolic blood pressure by about $7.0$ mmHg ($p < 2 \cdot 10^{-16}$).
+
+- **Degrees of freedom** (`ddf`): The intercept has $11.5$, about as many as there are patients, because the level of blood pressure differs between patients. The effect of time has $95.0$, because time changes within each patient. These are [approximations](https://en.wikipedia.org/wiki/Welch%E2%80%93Satterthwaite_equation) and the exact calculation involved is beyond the scope of this tutorial.
+
+Let's say a clinician asks what effect we can expect after 5 weeks. With `emmeans`, we can estimate and compare the mean at specific time points:
+
+```{r}
+EMM <- emmeans(LMM, specs = pairwise ~ Time, at = list(Time = c(0, 5)),
+               ddf = "satterthwaite")
+EMM
+```
+
+- After $5$ weeks, the mean blood pressure is predicted to be $133$ mmHg. This is $18.2$ lower than before the treatment.
+
+- The standard errors of the means at a given time point are about $1.2$ mmHg, while that of the difference is much smaller ($0.23$ mmHg): Apparently, patients differ a lot from each other, but the decrease within a given patient is fairly consistent.
+
+- Note `ddf = "satterthwaite"`: Without it, `emmeans` uses $z$-tests, which assumes a very large number of patients.
+
+### Extra: Random slope
+
+The effect of a drug could differ between patients. To get an impression, we can estimate the slope of each patient separately, and compare these to the slope of our model (the vertical line):
+
+```{r}
+LM_slopes <- lm(SBP ~ log2(Time + 1) * Patient, data = DF)
+EMT <- emtrends(LM_slopes, specs = ~ Patient, var = "log2(Time + 1)")
+plot(EMT) +
+  geom_vline(xintercept = fixef(LMM)$cond[["log2(Time + 1)"]]) +
+  xlab("Slope (mmHg)")
+```
+
+- Most of the 95% confidence intervals include the slope of our model, and the others only just miss it, so the slopes hardly differ between patients.
+
+With a random slope, each patient gets their own effect of time within a single model:
+
+```{r}
+LMM_slope <- glmmTMB(SBP ~ log2(Time + 1) + (1 + log2(Time + 1) | Patient),
+                     data = DF, REML = TRUE)
+summary(LMM_slope, ddf = "satterthwaite")
+```
+
+- The slopes differ with a standard deviation of $0.2$ mmHg, which is very small compared to the average slope of $-7.0$ mmHg. In other words, blood pressure decreases almost equally fast in every patient.
+
+- The estimated effect of time is the same, but its standard error is slightly larger ($0.10$ instead of $0.09$), and its degrees of freedom are now based on the number of patients ($11.0$), rather than the total number of observations. The conclusion does not change.
+
+- In this example, the random slope made little difference, but that is not something you generally know in advance. If you expect the effect to differ between patients, include a random slope from the start, as described in the chapter on the site (see the explanation under "Both").
+
+### Extra: Fixed vs random
+
+**Note**: This is not part of the analysis, but merely there to show you what the advantage of a mixed model is. Let's see what happens if we simply include patient as another categorical variable:
+
+```{r}
+LM <- lm(SBP ~ log2(Time + 1) + Patient, data = DF)
+summary(LM)
+```
+
+- The estimated effect of time is the same as in the mixed model ($-7.0$ mmHg), and so is its standard error ($0.09$). Time changes within each patient, and every patient was measured at the same time points, so for this effect, it does not matter how we include patient.
+
+- The differences between patients now take up $11$ coefficients, instead of a single standard deviation. Each of them compares a patient to patient 1, who is the reference group. The intercept is therefore not that of an average patient, but that of patient 1 ($147.9$ mmHg).
+
+What also matters is which patients the conclusions apply to. Let's estimate the mean after $5$ weeks again, now with patient as a fixed effect:
+
+```{r}
+emmeans(LM, specs = ~ Time, at = list(Time = 5))
+```
+
+- The estimated mean is the same ($133$ mmHg), but its standard error is only $0.1$ mmHg, instead of $1.2$. With a fixed effect, this is the mean of these specific $12$ patients. With a random effect, the $12$ patients are a sample, so the standard error includes the uncertainty about the blood pressure of other patients.
+
+- Since the clinician wants to know what to expect in patients in general, a random effect is the right choice here. Use a fixed effect only if you are interested in these specific groups (e.g., a comparison of two hospitals).
+
+- If the treatment had differed *between* patients (e.g., a drug and a placebo group), a fixed effect would not have worked at all: The model cannot separate the effect of the treatment from the differences between patients. See "What if the treatment differs between patients?" in the chapter on the site, under the example of a random intercept.
+
+### Extra: Conditional and unconditional residuals
+
+The diagnostic plots above are *conditional* on the estimated random intercept, which is the default of `DHARMa`. You can also simulate a new random intercept, to check the model as a whole:
+
+```{r}
+set.seed(2024)
+RQR <- simulateResiduals(LMM, simulateREs = "unconditional")
+plot(RQR, asFactor = FALSE)
+```
+
+- None of the tests indicate problems.
+
+- Interpret these plots with caution. The residuals of the same patient now resemble each other, just like the measurements themselves. If patients differ a lot, the points can deviate from the red line even if there is nothing wrong with the model.
+
+## Visualize the estimated relationship
+
+This is a nice addition for any report/presentation, and not much effort thanks to the `sjPlot` package. There is one catch: For models fitted with `REML = TRUE`, the current version of `glmmTMB` (1.1.15) does not give correct predictions for the average patient. Here, the confidence band would be far too narrow. We therefore refit the model without it, just for this plot:
+
+```{r}
+LMM_plot <- update(LMM, REML = FALSE)
+plot_model(LMM_plot, type = "pred", terms = "Time [0:8 by=0.1]") +
+  ggtitle("Estimated relationship") +
+  xlab("Time (weeks)") +
+  ylab("Systolic blood pressure (mmHg)")
+```
+
+This shows the average patient. We can also show the line of each patient, by adding the predictions to the first plot:
+
+```{r}
+plot(SBP ~ Time, data = DF,
+     axes = FALSE, pch = 16, col = cols[Patient],
+     xlab = "Time (weeks)", ylab = "Systolic blood pressure (mmHg)")
+x <- seq(0, 8, 0.1)
+for (i in 1:12) {
+  lines(x, predict(LMM, data.frame(Time = x, Patient = i)), col = cols[i])
+}
+eaxis(1)
+eaxis(2)
+```
+
+Every patient has the same curve, but at a different height. That is the random intercept.

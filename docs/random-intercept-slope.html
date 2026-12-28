@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Random Intercept &amp; Slope – Applied Statistics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./mixed-models.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-c8117e58454e59b45209598d1295adbd.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-04dc20ae7bde18193b07d83181983972.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aeae2e97056cf577ab33b3e767803a4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-04dc20ae7bde18193b07d83181983972.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mixed-models.html"><span class="text-33a02c"><i class="fas fa-sitemap"></i></span> Mixed Models</a></li><li class="breadcrumb-item"><a href="./random-intercept-slope.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Applied Statistics</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./probability-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-1f78b4"><i class="fas fa-dice"></i></span> Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./normal-distribution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-steelblue"><i class="fas fa-dice-one"></i></span> Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./poisson-distribution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-steelblue"><i class="fas fa-dice-two"></i></span> Poisson Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./binomial-distribution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-steelblue"><i class="fas fa-dice-three"></i></span> Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hypothesis-testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-steelblue"><i class="fas fa-dice-four"></i></span> Hypothesis Testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./simple-linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-33a02c"><i class="fas fa-chart-line"></i></span> Simple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./LM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Ordinary Linear Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./GLM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Generalized Linear Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./multiple-linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-33a02c"><i class="fas fa-layer-group"></i></span> Multiple Linear Regression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./additive-effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Additive Effects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interaction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Interaction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-selection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model Selection</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./mixed-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="text-33a02c"><i class="fas fa-sitemap"></i></span> Mixed Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./random-intercept-slope.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary-one-group" id="toc-summary-one-group" class="nav-link active" data-scroll-target="#summary-one-group"><span class="header-section-number">7.1</span> Summary</a></li>
+  <li><a href="#quiz-one-group" id="toc-quiz-one-group" class="nav-link" data-scroll-target="#quiz-one-group"><span class="header-section-number">7.2</span> Quiz</a>
+  <ul class="collapse">
+  <li><a href="#interactive-apps" id="toc-interactive-apps" class="nav-link" data-scroll-target="#interactive-apps">Interactive apps</a></li>
+  </ul></li>
+  <li><a href="#apply-one-group" id="toc-apply-one-group" class="nav-link" data-scroll-target="#apply-one-group"><span class="header-section-number">7.3</span> Apply your knowledge</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mixed-models.html"><span class="text-33a02c"><i class="fas fa-sitemap"></i></span> Mixed Models</a></li><li class="breadcrumb-item"><a href="./random-intercept-slope.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="one-group" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><small><i>Mixed models for observations grouped by one variable, such as the patient.</i></small></p>
+<hr>
+<p>To focus on the concept of random effects, only normal examples are shown.</p>
+<!-- Chapters 8 and 9, restore at the end of the line above: For counts and binary outcomes, see [generalized linear mixed models (GLMM)](#glmm). -->
+<section id="summary-one-group" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="summary-one-group"><span class="header-section-number">7.1</span> Summary</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" aria-current="page">Random intercept</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false">Random slope</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false">Both</a></li></ul>
+<div class="tab-content">
+<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ri" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Blood pressure decreases steadily in every patient. Each patient has a thin grey line through their points; the lines are parallel, but start at different heights. A blue line runs through the middle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="random-intercept-slope_files/figure-html/fig-ri-1.png" class="img-fluid figure-img" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Blood pressure decreases steadily in every patient. Each patient has a thin grey line through their points; the lines are parallel, but start at different heights. A blue line runs through the middle." width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Systolic blood pressure of 12 patients, measured weekly after the start of a treatment. Grey lines: each patient’s line from the model, with a common slope and its own intercept. Blue line: a patient whose random intercept is zero.<br><small>(Simulated data.)</small>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="block-label">
+<p>Mathematical formula:</p>
+</div>
+<p><span class="math display">\[\begin{align}
+  y_{ij} &amp;= \beta_0 + \beta_1 \cdot x_{ij} + \upsilon_j + \epsilon_{ij} \\ \tag{1}\label{ri1}\\
+  \upsilon_j &amp;\sim \mathcal{N}(0, \sigma_\upsilon^2) \\
+  \epsilon_{ij} &amp;\sim \mathcal{N}(0, \sigma^2)
+\end{align}\]</span></p>
+<div class="lang-main">
+<div class="block-label">
+<p>Code:</p>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"glmmTMB"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(y <span class="sc">~</span> x <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> group), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><small><span class="text-grey"><code>REML = TRUE</code> estimates <span class="math inline">\(\sigma_\upsilon\)</span> with less bias than the default, especially with few groups. With <code>ddf = "satterthwaite"</code>, the <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> take the number of groups into account (<a href="#mixed-p-values">see below</a>).</span></small></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"y ~ x"</span>, data, groups<span class="op">=</span>data[<span class="st">"group"</span>]).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><small><span class="text-grey"><code>mixedlm</code> estimates <span class="math inline">\(\sigma_\upsilon\)</span> with restricted maximum likelihood (REML), which has less bias than ordinary maximum likelihood, especially with few groups.</span></small></p>
+<!-- Chapters 8 and 9, restore at the end of the note above: For Poisson and binomial mixed models, see [*Mixed models in Python*](GLMM.qmd#glmm-python). -->
+</div>
+</div>
+</div>
+</div>
+<div class="accordion-callouts">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Symbols &amp; definitions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<dl>
+<dt><span class="text-nowrap"><span class="math inline">\(i\)</span>,</span> <span class="math inline">\(j\)</span> — observation, group</dt>
+<dd>
+<p><span class="math inline">\(x_{ij}\)</span> is the value of <span class="math inline">\(x\)</span> for observation <span class="math inline">\(i\)</span> in group <span class="text-nowrap"><span class="math inline">\(j\)</span>.</span><br><small><span class="text-grey">Here, a group is a patient, and an observation is one measurement.</span></small></p>
+</dd>
+<dt><span class="math inline">\(y_{ij}\)</span> — response variable</dt>
+<dd>
+<p>The outcome of observation <span class="math inline">\(i\)</span> in group <span class="text-nowrap"><span class="math inline">\(j\)</span>.</span></p>
+</dd>
+<dt><span class="math inline">\(\beta_0\)</span> — intercept</dt>
+<dd>
+<p>Mean of the outcome <span class="text-nowrap">(<span class="math inline">\(y\)</span>)</span> when <span class="math inline">\(x\)</span> is zero, in a group whose random intercept is zero <span class="text-nowrap">(<span class="math inline">\(\upsilon_j = 0\)</span>).</span></p>
+</dd>
+<dt><span class="math inline">\(\beta_1\)</span> — slope</dt>
+<dd>
+<p>Change in the mean of the outcome <span class="text-nowrap">(<span class="math inline">\(y\)</span>)</span> when <span class="math inline">\(x\)</span> increases by one. The same in every group.</p>
+</dd>
+<dt><span class="math inline">\(\upsilon_j\)</span> — random intercept <span class="text-grey">(of group <span class="text-nowrap"><span class="math inline">\(j\)</span>)</span></span></dt>
+<dd>
+<p>How far group <span class="math inline">\(j\)</span> lies above or below <span class="text-nowrap"><span class="math inline">\(\beta_0\)</span>.</span> The model does not estimate a coefficient for each group: It assumes that the <span class="math inline">\(\upsilon_j\)</span> come from a normal distribution with mean <span class="text-nowrap"><span class="math inline">\(0\)</span>,</span> and estimates only its standard deviation <span class="text-nowrap">(<span class="math inline">\(\sigma_\upsilon\)</span>).</span></p>
+</dd>
+<dt><span class="math inline">\(\sigma_\upsilon\)</span> — standard deviation of the random intercepts</dt>
+<dd>
+<p>How much the groups differ from each other.<br><small><span class="text-grey">However many groups there are, this is the only parameter the model estimates for them.</span></small></p>
+</dd>
+<dt><span class="math inline">\(\epsilon_{ij}\)</span> — error</dt>
+<dd>
+<p>How far observation <span class="math inline">\(i\)</span> lies above or below the true line of its group <span class="text-nowrap">(<span class="math inline">\(j\)</span>).</span></p>
+</dd>
+<dt><span class="math inline">\(\sigma\)</span> — standard deviation of the errors</dt>
+<dd>
+<p>How much the observations of a group vary around the line of that group.<br><small><span class="text-grey">The estimate is the standard deviation of the residuals (<code>Residual</code> in the output of R).</span></small></p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Explanation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Measurements of the same patient are correlated, so the 108 measurements in <a href="#fig-ri" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> are not 108 independent observations. A <strong>random intercept</strong> takes this into account by estimating the variance between patients and giving each their own intercept:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/ri-lines-1.png" class="img-fluid figure-img" style="width:92.0%" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, each with a thin line through their points, colored from dark red for the lowest to orange for the highest line. The lines are parallel."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The <strong>fixed effects</strong> <span class="text-nowrap">(<span class="math inline">\(\beta_0\)</span></span> and <span class="text-nowrap"><span class="math inline">\(\beta_1\)</span>)</span> then represent the line of an average patient:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/ri-fixed-1.png" class="img-fluid figure-img" style="width:92.0%" alt="The same axes with a single line, which decreases from about 151 mmHg at week 0 to 129 mmHg at week 8."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The random intercept <span class="math inline">\(\upsilon_j\)</span> is the offset each patient gets from the ‘average’ line. These are assumed to come from a normal distribution with mean <span class="math inline">\(0\)</span> and standard deviation <span class="text-nowrap"><span class="math inline">\(\sigma_\upsilon\)</span>:</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/ri-density-1.png" class="img-fluid figure-img" style="width:92.0%" alt="A bell-shaped normal curve centered at zero, with 12 colored points on its horizontal axis, one per patient, each at that patient's random intercept, between about minus 5 and plus 6 mmHg."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Dummy variables would also give each patient its own intercept, but they take 11 coefficients instead of one standard deviation <span class="text-nowrap">(<span class="math inline">\(\sigma_\upsilon\)</span>).</span> Use dummy variables (a fixed effect) only if the groups themselves interest you (e.g., two specific hospitals). A random effect is more efficient, and allows us to say something about the ‘average’ patient.</p>
+<p>In practice, <span class="math inline">\(\sigma_\upsilon\)</span> is hard to estimate with fewer than <a href="https://stats.stackexchange.com/a/189759/176202">about 6–7 groups</a> (in this example, the patients are the groups). The more groups you have, the better the model is able to estimate the variance between them.</p>
+<p>Lastly, a random intercept assumes that any two measurements of the same patient are equally correlated. This is not realistic for longer time series, where measurements closer in time are typically more strongly correlated. A model with only a random intercept is therefore primarily useful for simple repeated measures studies, or short time series. See also <a href="https://www.fharrell.com/post/re/">here</a>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In these simulated data, blood pressure decreases by about the same amount every week, so week is used without a transformation. Fitted to the data of <a href="#fig-ri" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, the model gives the following estimates:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(sbp <span class="sc">~</span> week <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: gaussian  ( identity )
+Formula:          sbp ~ week + (1 | patient)
+Data: data
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    466.8     477.5    -229.4     458.8       104 
+
+Random effects:
+
+Conditional model:
+ Groups   Name        Variance Std.Dev.
+ patient  (Intercept) 13.572   3.684   
+ Residual              2.679   1.637   
+Number of obs: 108, groups:  patient, 12
+
+Dispersion estimate for gaussian family (sigma^2): 2.68 
+
+Conditional model:
+            Estimate Std. Error t value   ddf Pr(&gt;|t|)    
+(Intercept)  150.937      1.102 136.910 12.15   &lt;2e-16 ***
+week          -2.780      0.061 -45.580 94.97   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"sbp ~ week"</span>, data, groups<span class="op">=</span>data[<span class="st">"patient"</span>]).fit()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary().tables[<span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Coef. Std.Err.        z  P&gt;|z|   [0.025   0.975]
+Intercept  150.937    1.102  136.917  0.000  148.776  153.098
+week        -2.780    0.061  -45.580  0.000   -2.900   -2.661
+Group Var   13.571    3.816                                  </code></pre>
+</div>
+</div>
+<p><small><span class="text-grey">Note that Python reports the variance of the random intercepts (<code>Group Var</code>), which is <span class="text-nowrap"><span class="math inline">\(\sigma_\upsilon^2\)</span>.</span></span></small></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Random effects:</strong> Patients differ with a standard deviation of 3.7 mmHg (<code>Std.Dev.</code> of <code>patient</code>, <span class="text-nowrap"><span class="math inline">\(\hat{\sigma}_\upsilon\)</span>),</span> more than the measurements within a patient (<code>Residual</code>, 1.6 mmHg). The line <code>groups: patient, 12</code> shows that the model counts 12 patients, not 108 independent observations.</li>
+<li><strong>Fixed effects:</strong> At the start (week 0), an average patient has a systolic blood pressure of 150.9 mmHg. It decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p &lt; 2.22 \times 10^{-16}\)</span>).</span> The model assumes the same decrease in every patient. A <a href="#random-both">random slope</a> drops that assumption, which makes a difference for these data.</li>
+<li><strong>Degrees of freedom</strong> (<code>ddf</code>): The intercept has 12.2, about as many as there are patients (12), because the starting level differs between patients. The effect of time has 95, almost as many as there are measurements (108), because time changes within each patient.</li>
+</ul>
+<details>
+<summary>
+What if the treatment differs between patients?
+</summary>
+<p>In <a href="#fig-ri" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, the explanatory variable (time) changes within each patient. A treatment is often given per patient instead. Suppose 6 patients receive a drug and 6 a placebo, and the blood pressure of each patient is measured 9 times. Only the last of these three analyses is correct:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wrong: ignoring the patients altogether</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(bp <span class="sc">~</span> treatment, trial)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Wrong: patient as a fixed effect</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(bp <span class="sc">~</span> treatment <span class="sc">+</span> patient, trial)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Correct: patient as a random effect</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glmmTMB</span>(bp <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient), trial, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><small><span class="text-grey">For the second model, <code>lm</code> reports <code>NA</code> for one of the patients, because it cannot estimate every coefficient. For the mixed model, the table below uses <code>summary(model, ddf = "satterthwaite")</code> (<a href="#mixed-p-values">see below</a>).</span></small></p>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wrong: ignoring the patients altogether</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>smf.ols(<span class="st">"bp ~ treatment"</span>, trial).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wrong: patient as a fixed effect</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>smf.ols(<span class="st">"bp ~ treatment + patient"</span>, trial).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Correct: patient as a random effect</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>smf.mixedlm(<span class="st">"bp ~ treatment"</span>, trial, groups<span class="op">=</span>trial[<span class="st">"patient"</span>]).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><small><span class="text-grey">For the second model, <code>ols</code> cannot estimate every coefficient either, but only mentions this in a note at the bottom of the <code>summary()</code>. Its effect of the drug differs from the table below, but is just as meaningless. <code>mixedlm</code> uses a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test,</span> which gives <span class="math inline">\(p = 0.207\)</span> for the mixed model instead of the <span class="math inline">\(p = 0.235\)</span> in the table (<a href="#mixed-p-values">see below</a>).</span></small></p>
+</div>
+</div>
+</div>
+<table class="w-auto caption-top table">
+<caption><span class="text-nowrap">Effect of the drug.</span></caption>
+<thead>
+<tr class="header">
+<th>Patient</th>
+<th>Effect (mmHg)</th>
+<th>Standard error</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ignored</td>
+<td><span class="math inline">\(-5.1\)</span></td>
+<td>1.52</td>
+<td><span class="math inline">\(p = 1.11 \times 10^{-3}\)</span></td>
+</tr>
+<tr class="even">
+<td>Fixed effect</td>
+<td><span class="math inline">\(5.1\)</span></td>
+<td>2.27</td>
+<td><span class="math inline">\(p = 0.0256\)</span></td>
+</tr>
+<tr class="odd">
+<td>Random effect</td>
+<td><span class="math inline">\(-5.1\)</span></td>
+<td>4.05</td>
+<td><span class="math inline">\(p = 0.235\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>These data were simulated without any effect of the drug, but both wrong analyses find a significant one. Ignoring the patients treats the 108 measurements as independent, while the drug was given to only 6 patients (pseudoreplication).</p>
+<p>With patient as a fixed effect, the model cannot separate the effect of the drug from the differences between patients, because each patient receives only one treatment. The ‘effect’ in the table is just the difference between two of the patients, one from each group. This problem does not occur if the explanatory variable changes within patients, such as time.</p>
+<p>You could also average the measurements of each patient and compare the 12 averages. With the same number of measurements for every patient, this gives the same result as the mixed model, but a mixed model also works if some patients have fewer measurements, or if an explanatory variable changes within patients.</p>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. All thin grey lines start at the same point, about 151 mmHg, and fan out over time, but the points of the patients at week 0 are spread between about 143 and 160 mmHg. A blue line runs through the middle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="random-intercept-slope_files/figure-html/fig-rs-1.png" class="img-fluid figure-img" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. All thin grey lines start at the same point, about 151 mmHg, and fan out over time, but the points of the patients at week 0 are spread between about 143 and 160 mmHg. A blue line runs through the middle." width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: The same data as for the random intercept. Grey lines: each patient’s line from a model with a common intercept and its own slope. Blue line: a patient whose random slope is zero.<br><small>(Simulated data.)</small>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="block-label">
+<p>Mathematical formula:</p>
+</div>
+<p><span class="math display">\[\begin{align}
+  y_{ij} &amp;= \beta_0 + (\beta_1 + \upsilon_{1j}) \cdot x_{ij} + \epsilon_{ij} \\ \tag{2}\label{rs1}\\
+  \upsilon_{1j} &amp;\sim \mathcal{N}(0, \sigma_1^2) \\
+  \epsilon_{ij} &amp;\sim \mathcal{N}(0, \sigma^2)
+\end{align}\]</span></p>
+<div class="lang-main">
+<div class="block-label">
+<p>Code:</p>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"glmmTMB"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(y <span class="sc">~</span> x <span class="sc">+</span> (<span class="dv">0</span> <span class="sc">+</span> x <span class="sc">|</span> group), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"y ~ x"</span>, data, groups<span class="op">=</span>data[<span class="st">"group"</span>], re_formula<span class="op">=</span><span class="st">"~0 + x"</span>).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><small><span class="text-grey">If Python reports a singular matrix, rescale <span class="math inline">\(x\)</span> (e.g., hours instead of minutes).</span></small></p>
+</div>
+</div>
+</div>
+</div>
+<p><small><span class="text-grey">Use this model only if all groups start at (roughly) the same point, and otherwise include <a href="#random-both">both</a>.</span></small></p>
+<div class="accordion-callouts">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Symbols &amp; definitions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<dl>
+<dt><span class="math inline">\(\beta_0\)</span> — intercept</dt>
+<dd>
+<p>Mean of the outcome <span class="text-nowrap">(<span class="math inline">\(y\)</span>)</span> when <span class="math inline">\(x\)</span> is zero. The same in every group.</p>
+</dd>
+<dt><span class="math inline">\(\beta_1\)</span> — slope</dt>
+<dd>
+<p>Change in the mean of the outcome <span class="text-nowrap">(<span class="math inline">\(y\)</span>)</span> when <span class="math inline">\(x\)</span> increases by one, in a group whose random slope is zero <span class="text-nowrap">(<span class="math inline">\(\upsilon_{1j} = 0\)</span>).</span></p>
+</dd>
+<dt><span class="math inline">\(\upsilon_{1j}\)</span> — random slope <span class="text-grey">(of group <span class="text-nowrap"><span class="math inline">\(j\)</span>)</span></span></dt>
+<dd>
+<p>How far the slope of group <span class="math inline">\(j\)</span> lies above or below <span class="text-nowrap"><span class="math inline">\(\beta_1\)</span>.</span></p>
+</dd>
+<dt><span class="math inline">\(\sigma_1\)</span> — standard deviation of the random slopes</dt>
+<dd>
+<p>How much the groups differ in slope.</p>
+</dd>
+</dl>
+<p>The other symbols are the same as for a <a href="#random-intercept">random intercept</a>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Explanation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In <a href="#fig-rs" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>, blood pressure falls faster in some patients than in others. A <strong>random slope</strong> takes this into account by estimating the variance in slope between patients and giving each their own slope:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rs-lines-1.png" class="img-fluid figure-img" style="width:92.0%" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, each with a thin line, colored from dark red for the lowest to orange for the highest slope. All lines start at the same point and fan out, but the points at week 0 are spread out."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The <strong>fixed effects</strong> <span class="text-nowrap">(<span class="math inline">\(\beta_0\)</span></span> and <span class="text-nowrap"><span class="math inline">\(\beta_1\)</span>)</span> then represent the line of an average patient:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rs-fixed-1.png" class="img-fluid figure-img" style="width:92.0%" alt="The same axes with a single line, which decreases from about 151 mmHg at week 0 to 129 mmHg at week 8."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The random slope <span class="math inline">\(\upsilon_{1j}\)</span> is the offset each patient gets from the ‘average’ slope. These are assumed to come from a normal distribution with mean <span class="math inline">\(0\)</span> and standard deviation <span class="text-nowrap"><span class="math inline">\(\sigma_1\)</span>:</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rs-density-1.png" class="img-fluid figure-img" style="width:92.0%" alt="A bell-shaped normal curve centered at zero, with 12 colored points on its horizontal axis, one per patient, each at that patient's random slope, between about minus 0.7 and plus 0.8 mmHg per week."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Without a random intercept, the model assumes that all patients start at the same blood pressure. This is clearly not the case in <a href="#fig-rs" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>, where the patients already differ at week 0, so a random slope without a random intercept is rarely realistic. An exception is when all groups do start at roughly the same point, such as body temperature prior to exercise of healthy participants.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Fitted to the data of <a href="#fig-rs" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>, the model gives the following estimates:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(sbp <span class="sc">~</span> week <span class="sc">+</span> (<span class="dv">0</span> <span class="sc">+</span> week <span class="sc">|</span> patient), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: gaussian  ( identity )
+Formula:          sbp ~ week + (0 + week | patient)
+Data: data
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    585.7     596.4    -288.8     577.7       104 
+
+Random effects:
+
+Conditional model:
+ Groups   Name Variance Std.Dev.
+ patient  week  0.2438  0.4938  
+ Residual      10.1937  3.1928  
+Number of obs: 108, groups:  patient, 12
+
+Dispersion estimate for gaussian family (sigma^2): 10.2 
+
+Conditional model:
+            Estimate Std. Error  t value   ddf Pr(&gt;|t|)    
+(Intercept) 150.9371     0.5665 266.4400 94.97  &lt; 2e-16 ***
+week         -2.7805     0.1857 -14.9800 21.40 8.12e-13 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"sbp ~ week"</span>, data, groups<span class="op">=</span>data[<span class="st">"patient"</span>], re_formula<span class="op">=</span><span class="st">"~0 + week"</span>).fit()</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary().tables[<span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Coef. Std.Err.        z  P&gt;|z|   [0.025   0.975]
+Intercept  150.937    0.566  266.442  0.000  149.827  152.047
+week        -2.780    0.186  -14.975  0.000   -3.144   -2.417
+week Var     0.244    0.041                                  </code></pre>
+</div>
+</div>
+<p><small><span class="text-grey">Note that Python reports the variance of the random slopes (<code>week Var</code>), which is <span class="text-nowrap"><span class="math inline">\(\sigma_1^2\)</span>.</span></span></small></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Random effects:</strong> The slopes of the patients differ with a standard deviation of 0.5 mmHg per week (<code>week</code>). The residual standard deviation is 3.2 mmHg (<code>Residual</code>), compared to 0.9 mmHg in the model with <a href="#random-both">both</a>. Without a random intercept, the differences between patients at the start end up in the residuals.</li>
+<li><strong>Fixed effects:</strong> The model assumes that every patient starts at 150.9 mmHg. In an average patient, blood pressure decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p = 8.12 \times 10^{-13}\)</span>).</span></li>
+<li><strong>Degrees of freedom</strong> (<code>ddf</code>): The effect of time has 21.4, much closer to the number of patients (12) than to the number of measurements (108), because the decrease differs between patients. The intercept has 95, almost as many as there are measurements (108), because the model assumes that it is the same in every patient. These patients do differ at the start, so the standard error of the intercept is too small (0.57 instead of 1.61 with <a href="#random-both">both</a>).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
+<span id="random-both" class="tab-anchor"></span>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Each patient has a thin grey line through their points; the lines start at different heights and fall at different rates, and lines that start higher tend to fall faster. A blue line runs through the middle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="random-intercept-slope_files/figure-html/fig-rb-1.png" class="img-fluid figure-img" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Each patient has a thin grey line through their points; the lines start at different heights and fall at different rates, and lines that start higher tend to fall faster. A blue line runs through the middle." width="2100">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: The same data as for the random intercept. Grey lines: each patient’s line from the model, with its own intercept and its own slope. Blue line: a patient whose random intercept and random slope are both zero.<br><small>(Simulated data.)</small>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="block-label">
+<p>Mathematical formula:</p>
+</div>
+<p><span class="math display">\[\begin{align}
+  y_{ij} &amp;= \beta_0 + \upsilon_{0j} + (\beta_1 + \upsilon_{1j}) \cdot x_{ij} + \epsilon_{ij} \\ \tag{3}\label{rs2}\\
+  \upsilon_{0j} &amp;\sim \mathcal{N}(0, \sigma_0^2), \quad \upsilon_{1j} \sim \mathcal{N}(0, \sigma_1^2) \\
+  \epsilon_{ij} &amp;\sim \mathcal{N}(0, \sigma^2)
+\end{align}\]</span></p>
+<div class="lang-main">
+<div class="block-label">
+<p>Code:</p>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"glmmTMB"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(y <span class="sc">~</span> x <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> x <span class="sc">|</span> group), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"y ~ x"</span>, data, groups<span class="op">=</span>data[<span class="st">"group"</span>], re_formula<span class="op">=</span><span class="st">"~x"</span>).fit()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="accordion-callouts">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Symbols &amp; definitions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<dl>
+<dt><span class="math inline">\(\beta_1\)</span> — slope</dt>
+<dd>
+<p>Change in the mean of the outcome <span class="text-nowrap">(<span class="math inline">\(y\)</span>)</span> when <span class="math inline">\(x\)</span> increases by one, in a group whose random slope is zero <span class="text-nowrap">(<span class="math inline">\(\upsilon_{1j} = 0\)</span>).</span></p>
+</dd>
+<dt><span class="text-nowrap"><span class="math inline">\(\upsilon_{0j}\)</span>,</span> <span class="math inline">\(\upsilon_{1j}\)</span> — random intercept and random slope <span class="text-grey">(of group <span class="text-nowrap"><span class="math inline">\(j\)</span>)</span></span></dt>
+<dd>
+<p>How far the intercept and the slope of group <span class="math inline">\(j\)</span> lie above or below <span class="math inline">\(\beta_0\)</span> and <span class="text-nowrap"><span class="math inline">\(\beta_1\)</span>.</span></p>
+</dd>
+<dt><span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>,</span> <span class="math inline">\(\sigma_1\)</span> — standard deviations of the random intercepts and random slopes</dt>
+<dd>
+<p>How much the groups differ in intercept and in slope.<br><small><span class="text-grey">The model also estimates the correlation between the two. If it is negative, groups with a high intercept tend to have a lower slope.</span></small></p>
+</dd>
+</dl>
+<p>The other symbols are the same as for a <a href="#random-intercept">random intercept</a>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Explanation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In <a href="#fig-rb" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>, patients start at a different blood pressure, and it also falls faster in some patients than in others. A <strong>random intercept and slope</strong> take this into account by estimating the variance between patients in both, and giving each their own intercept and slope:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rb-lines-1.png" class="img-fluid figure-img" style="width:92.0%" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, each with a thin line through their points, colored from dark red for the lowest to orange for the highest starting blood pressure. Lines that start higher tend to fall faster, so the lines converge."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The <strong>fixed effects</strong> <span class="text-nowrap">(<span class="math inline">\(\beta_0\)</span></span> and <span class="text-nowrap"><span class="math inline">\(\beta_1\)</span>)</span> then represent the line of an average patient:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rb-fixed-1.png" class="img-fluid figure-img" style="width:92.0%" alt="The same axes with a single line, which decreases from about 151 mmHg at week 0 to 129 mmHg at week 8."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The random intercept <span class="math inline">\(\upsilon_{0j}\)</span> and random slope <span class="math inline">\(\upsilon_{1j}\)</span> are the offsets each patient gets from the ‘average’ intercept and slope. These are assumed to come from normal distributions with mean <span class="math inline">\(0\)</span> and standard deviations <span class="math inline">\(\sigma_0\)</span> and <span class="text-nowrap"><span class="math inline">\(\sigma_1\)</span>:</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rb-densities-1.png" class="img-fluid figure-img" style="width:92.0%" alt="Two bell-shaped normal curves next to each other, both centered at zero, with 12 colored points on each horizontal axis, one per patient. Left: the random intercepts (mmHg). Right: the random slopes (mmHg per week). The colors of the patients run in almost the opposite order in the two panels: the lowest intercepts go with the highest slopes."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The model also estimates the correlation between the two. In this example, patients with a higher intercept tend to have a lower slope, so their blood pressure falls faster (ellipses: 1 and 2 standard deviations from the mean):</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="random-intercept-slope_files/figure-html/rb-correlation-1.png" class="img-fluid figure-img" style="width:92.0%" alt="Random slope (mmHg per week) against random intercept (mmHg), with 12 colored points, one per patient, around two nested ellipses centered at zero. The ellipses run from the upper left to the lower right: patients with a higher intercept tend to have a lower slope."></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Without the random slope, the model would assume that blood pressure falls equally fast in every patient, which makes the average decrease seem more certain than it is. <small><span class="text-grey">(Here, the SE would be 0.06 instead of 0.15.)</span></small></p>
+<p>For most biological processes, random intercept <em>and</em> slope is more realistic than only one. However, random slopes can be hard to estimate if the differences they make over the range of <span class="math inline">\(x\)</span> are small relative to the residual variation, or if there are too few individuals. Hence, include a random slope only if the explanatory variable changes within individuals, and its effect can logically be expected to differ substantially between them. As with any other term, this should ideally be decided <a href="./model-selection.html#in-advance">in advance</a>.</p>
+<p>In this example, while the SD of the slopes (0.52 mmHg per week) is smaller than the residual SD (0.89 mmHg), over 8 weeks it adds up to about 4.2 mmHg, which is relatively large and thus easy to estimate.</p>
+<details>
+<summary>
+What if the model does not converge?
+</summary>
+<p>Mixed models can be temperamental. If you get a warning about convergence, do not use the results, but try the following steps in order:</p>
+<ol type="1">
+<li>Rescale the explanatory variable if its values are very large or very small (e.g., hours instead of minutes). This does not change the model itself.</li>
+<li>Leave out the correlation between intercept and slope: <code>y ~ x + (1 | group) + (0 + x | group)</code>.</li>
+<li>Leave out the random slope, unless all groups start at roughly the same point (in which case you could leave out the random intercept instead). Without the random slope, the standard error of the effect of <span class="math inline">\(x\)</span> may be too small, so interpret its <span class="text-nowrap"><span class="math inline">\(p\)</span>-value</span> with caution.</li>
+</ol>
+<p>If any changes to the model were necessary, report all models considered.</p>
+</details>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Fitted to the data of <a href="#fig-rb" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>, the model gives the following estimates:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content" data-group="r-python">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(sbp <span class="sc">~</span> week <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> week <span class="sc">|</span> patient), data, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model, <span class="at">ddf =</span> <span class="st">"satterthwaite"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: gaussian  ( identity )
+Formula:          sbp ~ week + (1 + week | patient)
+Data: data
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    377.9     393.9    -182.9     365.9       102 
+
+Random effects:
+
+Conditional model:
+ Groups   Name        Variance Std.Dev. Corr  
+ patient  (Intercept) 30.6822  5.5392         
+          week         0.2720  0.5215   -0.92 
+ Residual              0.7895  0.8886         
+Number of obs: 108, groups:  patient, 12
+
+Dispersion estimate for gaussian family (sigma^2): 0.79 
+
+Conditional model:
+            Estimate Std. Error  t value ddf Pr(&gt;|t|)    
+(Intercept) 150.9371     1.6068  93.9400  11  &lt; 2e-16 ***
+week         -2.7805     0.1542 -18.0400  11 1.62e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.mixedlm(<span class="st">"sbp ~ week"</span>, data, groups<span class="op">=</span>data[<span class="st">"patient"</span>],</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                    re_formula<span class="op">=</span><span class="st">"~week"</span>).fit()</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary().tables[<span class="dv">1</span>].to_string())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                    Coef. Std.Err.        z  P&gt;|z|   [0.025   0.975]
+Intercept         150.937    1.607   93.929  0.000  147.788  154.087
+week               -2.780    0.154  -18.035  0.000   -3.083   -2.478
+Group Var          30.688   15.817                                  
+Group x week Cov   -2.657    1.444                                  
+week Var            0.272    0.146                                  </code></pre>
+</div>
+</div>
+<p><small><span class="text-grey">Note that Python reports the variances of the random intercepts (<code>Group Var</code>) and random slopes (<code>week Var</code>), and their covariance.</span></small></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Random effects:</strong> At the start, patients differ in blood pressure with a standard deviation of 5.5 mmHg (<code>(Intercept)</code>). Their slopes differ with a standard deviation of 0.5 mmHg per week (<code>week</code>), so blood pressure falls much faster in some patients than in others. The two are negatively correlated <span class="text-nowrap">(<span class="math inline">\(-0.92\)</span>,</span> <code>Corr</code>): Patients who start with a higher blood pressure tend to have a lower (more negative) slope, so their blood pressure falls faster.</li>
+<li><strong>Fixed effects:</strong> An average patient starts at 150.9 mmHg, which decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p = 1.62 \times 10^{-9}\)</span>).</span> These estimates are the same as with only a random intercept.</li>
+<li><strong>Degrees of freedom</strong> (<code>ddf</code>): The effect of time now has 11, about as many as there are patients (12), because the decrease differs between patients. With only a random intercept, it had 95.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="mixed-p-values" class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Mixed models and <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> of a mixed model are approximations. The quality of those approximations depends on the type of model, convergence and the number of groups that make up the random effect, not the total number of observations.</p>
+<ul>
+<li>By default, <code>glmmTMB</code> uses <span class="text-nowrap"><span class="math inline">\(z\)</span>-tests,</span> which assume many groups. With a limited number of groups, the resulting <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> are too small, especially for a treatment that is given per group.</li>
+<li>For a normal model, add <code>ddf = "satterthwaite"</code> to <code>summary()</code>, <code>Anova()</code> and <code>emmeans()</code>, for example <code>emmeans(model, ~ treatment, ddf = "satterthwaite")</code>. The degrees of freedom then reflect the number of groups.<br><small><span class="text-grey">This requires <code>glmmTMB</code> 1.1.15 or later. If <code>emmeans</code> reports <code>df = Inf</code>, it used a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test.</span></span></small></li>
+</ul>
+<!-- Chapters 8 and 9, restore as the last item of the list above:
+- For Poisson and binomial mixed models, see [*$p$-values of a GLMM*](GLMM.qmd#glmm-p-values). -->
+<p><small><span class="text-grey">Python’s <code>mixedlm</code> also uses <span class="text-nowrap"><span class="math inline">\(z\)</span>-tests,</span> without a correction.</span></small></p>
+</div>
+</div>
+</div>
+</section>
+<section id="quiz-one-group" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="quiz-one-group"><span class="header-section-number">7.2</span> Quiz</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true">Question 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false">Answer</a></li></ul>
+<div class="tab-content">
+<div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
+<p>Should the variable in bold be a fixed or a random effect? <em>(fixed or random for each)</em></p>
+<p><strong>1.</strong> Two <strong>instruments</strong> for measuring temperature are compared<br>
+<strong>2.</strong> Exam grades from 40 <strong>schools</strong> are used to compare two teaching methods<br>
+<strong>3.</strong> The blood pressure of 30 patients is measured <strong>before and after</strong> they take a medicine<br>
+<strong>4.</strong> A brother and a sister from each of 50 <strong>families</strong> are interviewed about their diet</p>
+<div class="hint callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Is the study about these specific groups, or are they a sample of many possible groups?</p>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-9-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-9-2-tab">
+<p>Should the variable in bold be a fixed or a random effect? <em>(fixed or random for each)</em></p>
+<p><strong>1.</strong> Two <strong>instruments</strong> for measuring temperature are compared — <strong>Fixed</strong><br>
+<strong>2.</strong> Exam grades from 40 <strong>schools</strong> are used to compare two teaching methods — <strong>Random</strong><br>
+<strong>3.</strong> The blood pressure of 30 patients is measured <strong>before and after</strong> they take a medicine — <strong>Fixed</strong><br>
+<strong>4.</strong> A brother and a sister from each of 50 <strong>families</strong> are interviewed about their diet — <strong>Random</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Learn why
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1.</strong> The study is about these two instruments, not about a larger population of instruments.<br>
+<strong>2.</strong> The schools are a sample, and the conclusions should apply to other schools as well. Grades from the same school also resemble each other. The teaching method is the fixed effect.<br>
+<strong>3.</strong> The difference between before and after is what the study wants to estimate. The random effect here is the patient, who is measured twice.<br>
+<strong>4.</strong> The families are a sample, and a brother and sister probably have a more similar diet than two people from different families.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true">Question 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false">Answer</a></li></ul>
+<div class="tab-content">
+<div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
+<p>A study tests whether a fertilizer increases the chlorophyll content of leaves. Of 10 plants, 5 get the fertilizer and 5 do not, and chlorophyll is measured in 20 leaves per plant. What is the sample size for the effect of the fertilizer? <em>(choose one)</em></p>
+<p><strong>A.</strong> 200, because every leaf is a separate measurement<br>
+<strong>B.</strong> 200, as long as the model has a random intercept for plant<br>
+<strong>C.</strong> 10, because the fertilizer was given to plants, not to leaves<br>
+<strong>D.</strong> 10, so there was no point in measuring more than one leaf per plant</p>
+<div class="hint callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>What was the fertilizer assigned to?</p>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
+<p>A study tests whether a fertilizer increases the chlorophyll content of leaves. Of 10 plants, 5 get the fertilizer and 5 do not, and chlorophyll is measured in 20 leaves per plant. What is the sample size for the effect of the fertilizer? <em>(choose one)</em></p>
+<p><strong>A.</strong> 200, because every leaf is a separate measurement<br>
+<strong>B.</strong> 200, as long as the model has a random intercept for plant<br>
+<strong>C. 10, because the fertilizer was given to plants, not to leaves</strong><br>
+<strong>D.</strong> 10, so there was no point in measuring more than one leaf per plant</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Learn why
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>A.</strong> Leaves of the same plant resemble each other, so they are not independent observations. Treating them as such is pseudoreplication, which makes the standard error too small.<br>
+<strong>B.</strong> A random intercept does not turn the leaves into independent observations. It makes the model base the effect of the fertilizer on the 10 plants, which you can see from the degrees of freedom (about 8).<br>
+<strong>C.</strong> Only 10 plants were assigned to a treatment, so there are 5 replicates per treatment.<br>
+<strong>D.</strong> More leaves give a more precise estimate for each plant, which does increase power. However, the gain is limited, because more leaves do not reduce the differences between plants.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Question idea: what Std.Dev. of patient means. -->
+<section id="interactive-apps" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="interactive-apps">Interactive apps</h3>
+<p>Practice the concepts covered in this chapter:</p>
+<p><a href="https://fransrodenburg.github.io/Applied-Statistics/apps/mixed-diagnostics/" class="btn btn-outline-primary mb-2 no-external-icon" role="button" target="_blank" rel="noreferrer noopener">Diagnostics <i class="fa-solid fa-external-link" aria-label="external-link"></i></a> <a href="https://fransrodenburg.github.io/Applied-Statistics/apps/regtab-mixed/?v=intercept" class="btn btn-outline-output mb-2 no-external-icon" role="button" target="_blank" rel="noreferrer noopener">Regression tables <i class="fa-solid fa-external-link" aria-label="external-link"></i></a></p>
+<p><small><span class="text-grey">Both apps run in your browser. The first time, your browser downloads about 50 MB, which can take a minute or more.</span></small></p>
+</section>
+</section>
+<section id="apply-one-group" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="apply-one-group"><span class="header-section-number">7.3</span> Apply your knowledge</h2>
+<p>Now analyze a dataset yourself. Start with the worked example, then do the exercise:</p>
+<div class="lang-main">
+<div class="tabset-margin-container"></div><div class="panel-tabset show-tabs" data-group="r-python">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true"><span class="lang-icon lang-r" title="R">R</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false"><span class="lang-icon lang-python" title="Python">Python</span></a></li></ul>
+<div class="tab-content show-tabs" data-group="r-python">
+<div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
+<ul>
+<li>Tutorial (<a href="tutorials/tutorial-LMM.qmd">qmd <i class="fas fa-download"></i></a>, <a href="data/hypertension.csv">data <i class="fas fa-download"></i></a>)</li>
+<li>Exercise (<a href="exercises/exercise-LMM.qmd">qmd <i class="fas fa-download"></i></a>, <a href="data/nitrate.csv">data <i class="fas fa-download"></i></a>)</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+How to read data in R
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Save the data and qmd file <strong>in the same location</strong> on your computer.</li>
+<li>Open the qmd file in RStudio.</li>
+<li>Set working directory to source file location.<br><small>(<strong>Session</strong> &gt; <strong>Set Working Directory</strong> &gt; <strong>To Source File Location</strong>)</small></li>
+<li>R will now read from the folder the qmd file is located, so you can just use <code>read.csv("name-of-data.csv")</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-11-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-11-2-tab">
+<p><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> Under construction. Check back later.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<style>
+
+.dm-scheme .dm-btn { color: inherit; padding: 0 0.25rem; border: 0; background: none; line-height: 1; }
+
+.dm-scheme .dropdown-item.active { font-weight: 700; }
+
+</style>
+
+<script>
+
+// Dark mode (darkmode/darkmode.md, Phase 2): a Light / Dark / System menu in place of
+
+// Quarto's two-state toggle (D5), and webR editors that follow dark mode on page load.
+
+(function () {
+
+  // webR editors are created light and switch only when the body class changes, so on a
+
+  // page that loads in dark mode they would stay light. Set the dark editor theme after
+
+  // each editor is created. (The extension's updateMonacoEditorTheme() lives in a module
+
+  // script and cannot be called from here; Monaco's theme applies to all editors.)
+
+  if (document.getElementById("qwebr-monaco-editor-init")) {
+
+    var t = 0;
+
+    var id = setInterval(function () {
+
+      var me = window.monaco && window.monaco.editor;
+
+      if (!me && ++t < 480) return;
+
+      clearInterval(id);
+
+      if (!me) return;
+
+      var fix = function () { if (document.body.classList.contains("quarto-dark")) me.setTheme("vs-dark"); };
+
+      me.onDidCreateEditor(function () { setTimeout(fix, 0); });
+
+      fix();
+
+    }, 250);
+
+  }
+
+
+
+  // Menu. Uses the storage key, its values "default" (light) and "alternate" (dark), and two
+
+  // names from Quarto's page template (quarto-html-before-body.ejs, Quarto 1.7.32):
+
+  // toggleColorMode and localAlternateSentinel. Without them, the built-in toggle stays.
+
+  var K = "quarto-color-scheme";
+
+  var ok = false;
+
+  try { ok = typeof toggleColorMode === "function" && typeof localAlternateSentinel === "string"; } catch (e) {}
+
+  var toggles = document.querySelectorAll(".quarto-color-scheme-toggle");
+
+  if (!ok || !toggles.length) return;
+
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+  var icon = { light: "bi-sun", dark: "bi-moon", system: "bi-circle-half" };
+
+  var name = { light: "Light", dark: "Dark", system: "System" };
+
+  function stored() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+
+  function choice() { var s = stored(); return s === "alternate" ? "dark" : s === "default" ? "light" : "system"; }
+
+  function show() {
+
+    var c = choice();
+
+    document.querySelectorAll(".dm-scheme").forEach(function (m) {
+
+      var b = m.querySelector(".dm-btn");
+
+      b.querySelector("i").className = "bi " + icon[c];
+
+      b.setAttribute("aria-label", "Color scheme: " + name[c]);
+
+      m.querySelectorAll(".dropdown-item").forEach(function (it) {
+
+        var on = it.dataset.choice === c;
+
+        it.classList.toggle("active", on);
+
+        it.setAttribute("aria-checked", on ? "true" : "false");
+
+      });
+
+    });
+
+  }
+
+  function apply(dark) {
+
+    localAlternateSentinel = dark ? "alternate" : "default";
+
+    toggleColorMode(dark);
+
+    show();
+
+    window.dispatchEvent(new Event("resize"));
+
+  }
+
+  function set(c) {
+
+    var dark = c === "dark" || (c === "system" && mq.matches);
+
+    try { if (c === "system") localStorage.removeItem(K); else localStorage.setItem(K, dark ? "alternate" : "default"); } catch (e) {}
+
+    apply(dark);
+
+  }
+
+  toggles.forEach(function (t) {
+
+    var m = document.createElement("div");
+
+    m.className = "dropdown dm-scheme d-inline-block";
+
+    m.innerHTML = '<button class="dm-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Color scheme"><i class="bi"></i></button>' +
+
+      '<ul class="dropdown-menu dropdown-menu-end" role="menu">' +
+
+      ["light", "dark", "system"].map(function (c) {
+
+        return '<li><button class="dropdown-item" type="button" role="menuitemradio" data-choice="' + c + '"><i class="bi ' + icon[c] + ' me-2"></i>' + name[c] + "</button></li>";
+
+      }).join("") + "</ul>";
+
+    m.querySelectorAll(".dropdown-item").forEach(function (it) { it.addEventListener("click", function () { set(it.dataset.choice); }); });
+
+    t.insertAdjacentElement("afterend", m);
+
+    t.style.display = "none";
+
+  });
+
+  // Under System, Quarto's own listener switches the page when the system setting changes.
+
+  mq.addEventListener("change", show);
+
+  // A choice made in another tab: apply it here without a reload (which would lose code typed in webR cells).
+
+  window.addEventListener("storage", function (e) {
+
+    if (e.key !== K && e.key !== null) return;
+
+    var s = stored();
+
+    apply(s === "alternate" || (s === null && mq.matches));
+
+  });
+
+  show();
+
+})();
+
+</script>
+
+<script>
+
+// Dark mode (darkmode/darkmode.md, Phase 3): in dark mode, each generated figure shows its
+
+// dark copy <name>-dark.png, made by darkmode/figures.R; in light mode, the original. If a
+
+// dark copy fails to load, the original is shown. In dark mode, dark.scss hides a figure
+
+// until it is marked here (data-dm), which happens once its dark copy has loaded.
+
+(function () {
+
+  function swap() {
+
+    var dark = document.body.classList.contains("quarto-dark");
+
+    document.querySelectorAll('img[src*="_files/figure-html/"]').forEach(function (im) {
+
+      var l = im.dataset.light || im.getAttribute("src");
+
+      im.dataset.light = l;
+
+      var want = dark && !im.dataset.nodark && !im.closest(".light-content, .dark-content") ? l.replace(/\.png$/, "-dark.png") : l;
+
+      if (im.getAttribute("src") === want) { im.dataset.dm = "1"; return; }
+
+      im.onload = function () { im.dataset.dm = "1"; };
+
+      im.onerror = function () { im.onerror = null; im.dataset.nodark = "1"; im.dataset.dm = "1"; im.setAttribute("src", l); };
+
+      im.setAttribute("src", want);
+
+    });
+
+  }
+
+  swap();
+
+  new MutationObserver(swap).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+})();
+
+</script>
+
+<script>
+
+// Links to a tab or a collapsed callout, or to anything inside one that is not open: opens it, then
+
+// scrolls to the target. See README.md, "Links to tabs".
+
+(function () {
+
+  function show() {
+
+    try {
+
+      var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+
+      if (!el) return;
+
+      var panes = [], p = el.closest(".tab-pane");
+
+      while (p) { panes.unshift(p); p = p.parentElement.closest(".tab-pane"); }
+
+      var shut = [], c = el.classList.contains("callout") ? el.querySelector(":scope > .callout-collapse") : el.closest(".callout-collapse");
+
+      while (c) { if (!c.classList.contains("show")) shut.unshift(c); c = c.parentElement.closest(".callout-collapse"); }
+
+      if (!panes.length && !shut.length) return;
+
+      panes.forEach(function (p) {
+
+        var tab = document.getElementById(p.id + "-tab");
+
+        if (tab && !p.classList.contains("active")) tab.click();
+
+      });
+
+      var to = el.classList.contains("tab-anchor") ? el.closest(".panel-tabset") || el : el;
+
+      setTimeout(function () {
+
+        if (!shut.length) { to.scrollIntoView(); return; }
+
+        // Scroll before opening, so that callout-accordion.html keeps the opened callout in place
+
+        var inside = !(shut.length === 1 && el.classList.contains("callout"));
+
+        (inside ? shut[0].closest(".callout") : el).scrollIntoView({ behavior: "instant" });
+
+        shut.forEach(function (s) {
+
+          var h = s.closest(".callout").querySelector(":scope > .callout-header");
+
+          if (h) h.click();
+
+        });
+
+        if (inside) setTimeout(function () { el.scrollIntoView({ behavior: "instant" }); }, 600);
+
+      }, 0);
+
+    } catch (e) {}
+
+  }
+
+  window.addEventListener("load", show);
+
+  window.addEventListener("hashchange", show);
+
+  document.addEventListener("click", function (e) {
+
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+
+    if (a && a.hash && a.hash === location.hash && a.pathname === location.pathname) setTimeout(show, 0);
+
+  });
+
+})();
+
+</script>
+
+<script>
+
+// Pauses YouTube videos in a tab or callout when it closes. See README.md, "Videos pause when hidden".
+
+(function () {
+
+  function pause(el) {
+
+    if (!el) return;
+
+    el.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]').forEach(function (f) {
+
+      try {
+
+        f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', new URL(f.src).origin);
+
+      } catch (e) {}
+
+    });
+
+  }
+
+  document.addEventListener("hide.bs.tab", function (e) {
+
+    pause(document.getElementById(e.target.getAttribute("aria-controls")));
+
+  });
+
+  document.addEventListener("hide.bs.collapse", function (e) {
+
+    pause(e.target);
+
+  });
+
+})();
+
+</script>
+
+<script>
+
+// Video tabsets reopen on the tab the reader last opened. See README.md, "Video tabs remembered".
+
+(function () {
+
+  var sets = [].filter.call(document.querySelectorAll(".panel-tabset"), function (ts) {
+
+    return ts.querySelector(":scope > .tab-content > .tab-pane > .quarto-video");
+
+  });
+
+  function tabs(ts) { return [].slice.call(ts.querySelectorAll(":scope > .nav-tabs .nav-link")); }
+
+  function key(i) { return "video-tab:" + location.pathname + ":" + i; }
+
+  var target = null;
+
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+
+  sets.forEach(function (ts, i) {
+
+    try {
+
+      if (target && ts.contains(target)) return;
+
+      var tab = tabs(ts)[localStorage.getItem(key(i))];
+
+      if (tab && !tab.classList.contains("active")) tab.click();
+
+    } catch (e) {}
+
+  });
+
+  document.addEventListener("shown.bs.tab", function (e) {
+
+    try {
+
+      var i = sets.indexOf(e.target.closest(".panel-tabset"));
+
+      if (i >= 0) localStorage.setItem(key(i), tabs(sets[i]).indexOf(e.target));
+
+    } catch (e) {}
+
+  });
+
+})();
+
+</script>
+
+<script>
+
+// Collapsible callouts in a div with class accordion-callouts: opening one closes the others. See README.md, "Callout accordions".
+
+(function () {
+
+  document.querySelectorAll(".accordion-callouts").forEach(function (g, i) {
+
+    if (!g.id) g.id = "accordion-callouts-" + (i + 1);
+
+    g.querySelectorAll(".callout-collapse").forEach(function (c) {
+
+      if (!c.parentElement.closest(".callout-collapse")) c.setAttribute("data-bs-parent", "#" + g.id);
+
+    });
+
+  });
+
+  // While a callout above closes, keep the header that was clicked where it is on the screen
+
+  document.addEventListener("show.bs.collapse", function (e) {
+
+    var c = e.target;
+
+    if (!c.getAttribute("data-bs-parent")) return;
+
+    var b = c.closest(".callout");
+
+    var h = b && b.querySelector(".callout-header");
+
+    if (!h) return;
+
+    var y = h.getBoundingClientRect().top, t = performance.now();
+
+    (function keep() {
+
+      var d = h.getBoundingClientRect().top - y;
+
+      if (d) window.scrollBy({ top: d, behavior: "instant" });
+
+      if (performance.now() - t < 500) requestAnimationFrame(keep);
+
+    })();
+
+  });
+
+})();
+
+</script>
+
+<script>
+
+// Prefetching of the apps' files (apps-src/README.md, "Prefetching").
+
+(function () {
+
+  function go(u, pr) {
+
+    fetch(u).then(function (r) { return r.json(); }).then(function (f) {
+
+      var i = 0;
+
+      function next() {
+
+        if (i >= f.length) return;
+
+        fetch(new URL(f[i++], u), { priority: pr }).then(function (r) {
+
+          var d = r.body.getReader();
+
+          return (function pump() { return d.read().then(function (c) { if (!c.done) return pump(); }); })();
+
+        }).catch(function () {}).then(next);
+
+      }
+
+      next(); next(); next();
+
+    }).catch(function () {});
+
+  }
+
+  try {
+
+    if (/\/apps\/[^\/]+\/(index\.html)?$/.test(location.pathname)) {
+
+      if (navigator.userAgentData) go(new URL("../prefetch.json", location.href), "auto");
+
+      return;
+
+    }
+
+    var a = Array.prototype.find.call(document.querySelectorAll("a[href]"), function (x) {
+
+      return x.origin === location.origin && /\/apps\/[^\/]+\/$/.test(x.pathname);
+
+    });
+
+    if (!a || !matchMedia("(pointer: fine)").matches || (navigator.connection && navigator.connection.saveData)) return;
+
+    var u = new URL("../prefetch.json", a.href);
+
+    var t = function () { setTimeout(function () { go(u, "low"); }, 30000); };
+
+    if (document.readyState === "complete") t(); else addEventListener("load", t);
+
+  } catch (e) {}
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./mixed-models.html" class="pagination-link" aria-label="<span class=&quot;text-33a02c&quot;><i class=&quot;fas fa-sitemap&quot;></i></span> Mixed Models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="text-33a02c"><i class="fas fa-sitemap"></i></span> Mixed Models</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

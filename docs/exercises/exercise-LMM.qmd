@@ -1,0 +1,96 @@
+---
+title: "Exercise - Random Intercept & Slope"
+author: "Dr. F.J. Rodenburg"
+format: html
+editor: visual
+---
+
+## Description
+
+A study assesses the effect of nitrate ($\text{NO}_3^-$) on the growth of a crop. There are likely structural differences between farms, so $7$ plants were measured on each of $24$ farms. What is the effect of nitrate on stem size, and how much do farms differ?
+
+-   `Farm`: The farm on which the plant was measured.
+
+-   `NO3`: Nitrate concentration (ppm).
+
+-   `Soil`: Type of soil (acidic, neutral or alkaline).
+
+-   `Stem`: Stem size (cm), the outcome.
+
+## Dependencies
+
+If you use any packages, include them here, not where they are (first) used. This avoids multiple calls to the same package. You can add a short comment after each package explaining what it's used for.
+
+```{r}
+
+```
+
+## Reading the data
+
+Read the data and perform at least some data quality checks:
+
+-   Do the dimensions (rows, columns) match what you expect? A common problem is when the delimiter is not recognized, in this case the number of columns.
+
+-   Are numbers recognized as numeric?
+
+-   Are categorical variables stored as `factor`, or `character`? In case of the latter, convert them to `factor`.
+
+-   Are there any missing values? Any unrealistic values?
+
+```{r}
+
+```
+
+If you note anything interesting, write this down over here, not in the code chunk.
+
+## Visualizing the data
+
+A simple visualization often goes a long way towards understanding the data. Create a figure with:
+
+-   Nitrate concentration on the $x$-axis and stem size on the $y$-axis.
+
+-   A separate panel for each farm (for example, with `par(mfrow = c(4, 6))` and a `for` loop), with the same axes in every panel.
+
+-   Informative axes with unit of measurement.
+
+```{r}
+
+```
+
+If the visualization reveals anything important, write that down as well:
+
+## Fitting the model
+
+Choose the right model, and decide which terms it needs, including any random effects. Explain your choice below the code chunk.
+
+If the effect of a variable is not a straight line, you can include a quadratic effect with `poly(x, 2)` instead of `x`.
+
+```{r}
+
+```
+
+## Model diagnostics
+
+Always perform visual diagnostics on models used for inference. In case of mixed models, also check the distribution of the random effects.
+
+```{r}
+
+```
+
+After running the diagnostic plots, comment on what you observe. Even if nothing stands out, explain how you decided that there are no issues.
+
+## Interpreting the model output
+
+```{r}
+
+```
+
+Write down what you see in the regression table, and write a conclusion in words.
+
+## Visualize the estimated relationship
+
+This is a nice addition for any report/presentation. Try using the `plot_model` function from `sjPlot` to visualize the fit. In case you used `glmmTMB` with `REML = TRUE`, refit the model without it first, as in the tutorial.
+
+```{r}
+
+```
