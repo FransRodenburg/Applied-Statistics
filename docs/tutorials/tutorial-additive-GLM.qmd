@@ -24,13 +24,13 @@ library("sjPlot")  # Marginal effects plots
 
 Read the data and perform at least some data quality checks:
 
--   Do the dimensions (rows, columns) match what you expect? A common problem is when the delimiter is not recognized, in this case the number of columns.
+- Do the dimensions (rows, columns) match what you expect? A common problem is when the delimiter is not recognized, in this case the number of columns.
 
--   Are numbers recognized as numeric?
+- Are numbers recognized as numeric?
 
--   Are categorical variables stored as `factor`, or `character`? In case of the latter, convert them to `factor`.
+- Are categorical variables stored as `factor`, or `character`? In case of the latter, convert them to `factor`.
 
--   Are there any missing values? Any unrealistic values?
+- Are there any missing values? Any unrealistic values?
 
 ```{r}
 DF <- read.csv("hydrogen-sulfide.csv")
@@ -44,18 +44,18 @@ summary(DF)
 
 If you note anything interesting, write this down:
 
--   `sex` is stored as `character`, so we convert it to a `factor`:
+- `sex` is stored as `character`, so we convert it to a `factor`:
 
 ```{r}
 DF$sex <- factor(DF$sex)
 table(DF$H2S_concentration, DF$sex)
 ```
 
--   The study is completely balanced: every combination of concentration and sex occurs twice. This is not a requirement, but it is more powerful than an unbalanced design.
+- The study is completely balanced: every combination of concentration and sex occurs twice. This is not a requirement, but it is more powerful than an unbalanced design.
 
--   `n_dead` is an integer, ranging from $1$ to $33$, and never exceeds `n_total`, which is $50$ for every observation.
+- `n_dead` is an integer, ranging from $1$ to $33$, and never exceeds `n_total`, which is $50$ for every observation.
 
--   Note how we have a categorical (`sex`) and continuous (`H2S_concentration`) explanatory variable.
+- Note how we have a categorical (`sex`) and continuous (`H2S_concentration`) explanatory variable.
 
 ## Visualizing the data
 
@@ -71,11 +71,11 @@ eaxis(2)
 legend("topleft", legend = levels(DF$sex), col = cols, pch = 16, bty = "n")
 ```
 
--   The number of deaths increases with the concentration, for both sexes.
+- The number of deaths increases with the concentration, for both sexes.
 
--   At $10$ and $20$ ppm, more male than female rats died.
+- At $10$ and $20$ ppm, more male than female rats died.
 
--   The spread also increases with the concentration. This is to be expected for this type of outcome: The variance of a binomial distribution is smallest when the probability is close to $0$ (or $1$).
+- The spread also increases with the concentration. This is to be expected for this type of outcome: The variance of a binomial distribution is smallest when the probability is close to $0$ (or $1$).
 
 *(With `bquote`, you can use subscripts and other mathematical notation in a plot. If you want to learn more about this, see `?plotmath`.)*
 
@@ -98,46 +98,57 @@ RQR <- simulateResiduals(GLM)
 plot(RQR)
 ```
 
--   **QQ-plot**: The quantile residuals closely follow the red line, and none of the tests indicate problems.
+- **QQ-plot**: The quantile residuals closely follow the red line, but one of the tests indicates a problem.
 
-    -   **KS-test**: Here, $p=0.655$, so no deviation from the assumed distribution detected.
+  - **KS-test**: Here, $p=0.655$, so no deviation from the assumed distribution detected.
 
-    -   **Dispersion test**: Here, $p=0.432$, so no over- or underdispersion detected.
+  - **Dispersion test**: Here, $p=0.024$, so the number of deaths varies more than a binomial distribution allows (overdispersion).
 
-    -   **Outlier test**: One observation falls outside the range of the simulations (shown as a red star in the right plot), but the test is not significant ($p = 0.14$).
+  - **Outlier test**: One observation falls outside the range of the simulations (shown as a star in the right plot), but the test is not significant ($p = 0.14$).
 
--   **Residuals vs predicted**: One of the three quantile lines is marked red, suggesting a deviation from the assumed mean-variance relationship. However, with three separate tests, there is an inflated chance of a false positive, which is why there is also an overall test. That test is not significant ("Combined adjusted quantile test n.s."). Keep in mind that there are only $12$ observations.
+- **Residuals vs predicted**: One of the three quantile lines is marked red, suggesting a deviation from the assumed mean-variance relationship. However, with three separate tests, there is an inflated chance of a false positive, which is why there is also an overall test. That test is not significant ("Combined adjusted quantile test n.s."). Keep in mind that there are only $12$ observations.
 
-Overall, no significant problems with the model assumptions were detected.
+Overall, the only significant problem is overdispersion.
+
+### How to proceed with overdispersion
+
+Overdispersion is not a problem for the estimates themselves, but the standard errors and $p$-values will be too low. A simple solution is a quasibinomial GLM, which has a separate dispersion parameter:
+
+```{r}
+GLM2 <- glm(cbind(n_dead, n_total - n_dead) ~ H2S_concentration + sex,
+            family = "quasibinomial", data = DF)
+```
+
+The estimates are the same as before, but the standard errors are now $1.3$ times as large. We continue with this model. (`DHARMa` does not support quasibinomial models, so you cannot repeat the diagnostics.)
 
 ## Interpreting the model output
 
 ```{r}
-summary(GLM)
+summary(GLM2)
 ```
 
 These estimates are on the logit scale. To obtain probabilities, we have to back-transform:
 
--   Female rats are not shown in the regression table. This means they are the reference group in the intercept: At a concentration of $0$ ppm, female rats have an estimated probability of death of $\frac{1}{1 + e^{4.07389}} \approx 1.7\%$.
+- Female rats are not shown in the regression table. This means they are the reference group in the intercept: At a concentration of $0$ ppm, female rats have an estimated probability of death of $\frac{1}{1 + e^{4.07389}} \approx 1.7\%$.
 
--   The second coefficient shows the effect of the concentration, which on the logit scale is the same **for both sexes**. For example, at $20$ ppm, female rats have an estimated probability of death of $\frac{1}{1 + e^{-(-4.07389 + 20 \times 0.13492)}} \approx 20.2\%$. This effect is significant ($p = 4.30 \cdot 10^{-14}$).
+- The second coefficient shows the effect of the concentration, which on the logit scale is the same **for both sexes**. For example, at $20$ ppm, female rats have an estimated probability of death of $\frac{1}{1 + e^{-(-4.07389 + 20 \times 0.13492)}} \approx 20.2\%$. This effect is significant ($p = 0.000296$).
 
--   The third coefficient shows the difference for male rats, which on the logit scale is the same **at any concentration**: At $0$ ppm, male rats have an estimated probability of death of $\frac{1}{1 + e^{-(-4.07389 + 1.31335)}} \approx 5.9\%$. This difference is significant ($p = 2.77 \cdot 10^{-7}$).
+- The third coefficient shows the difference for male rats, which on the logit scale is the same **at any concentration**: At $0$ ppm, male rats have an estimated probability of death of $\frac{1}{1 + e^{-(-4.07389 + 1.31335)}} \approx 5.9\%$. This difference is significant ($p = 0.00376$).
 
--   What if you are male and exposed to $20$ ppm? Without interaction, you simply add both effects: $\frac{1}{1 + e^{-(-4.07389 + 20 \times 0.13492 + 1.31335)}} \approx 48.4\%$.
+- What if you are male and exposed to $20$ ppm? Without interaction, you simply add both effects: $\frac{1}{1 + e^{-(-4.07389 + 20 \times 0.13492 + 1.31335)}} \approx 48.4\%$.
 
--   Note that the effects only add up on the logit scale. In terms of probabilities, the difference between male and female rats is not constant: It is $4.3$ percentage points at $0$ ppm ($5.9\%$ against $1.7\%$), but $28.3$ percentage points at $20$ ppm ($48.4\%$ against $20.2\%$).
+- Note that the effects only add up on the logit scale. In terms of probabilities, the difference between male and female rats is not constant: It is $4.3$ percentage points at $0$ ppm ($5.9\%$ against $1.7\%$), but $28.3$ percentage points at $20$ ppm ($48.4\%$ against $20.2\%$).
 
--   The dispersion ratio is somewhat greater than one: $\frac{16.498}{9} \approx 1.83$. This suggests slight overdispersion, although the dispersion test in the diagnostics did not detect it.
+- The dispersion ratio is greater than one: $\frac{16.498}{9} \approx 1.83$. This agrees with the dispersion test in the diagnostics. The dispersion parameter in the output is similar ($1.76$), and is used to correct the standard errors.
 
--   This model explains $1 - \frac{16.498}{117.149} \approx 85.9\%$ of the deviance, so a large proportion of the spread in the outcome is accounted for.
+- This model explains $1 - \frac{16.498}{117.149} \approx 85.9\%$ of the deviance, so a large proportion of the spread in the outcome is accounted for.
 
 ## Visualize the estimated relationship
 
 For GLMs, this `plot_model` function is a great help, because it automatically translates everything back to the scale of the outcome (probability of death). By default, `plot_model` connects the predictions at the observed concentrations with straight lines. Here, we ask for predictions in small steps of $0.5$ ppm instead, to show the curve:
 
 ```{r}
-plot_model(GLM, type = "pred", terms = c("H2S_concentration [0:20 by=0.5]", "sex")) +
+plot_model(GLM2, type = "pred", terms = c("H2S_concentration [0:20 by=0.5]", "sex")) +
   ggtitle("Estimated relationship") +
   xlab("Hydrogen sulfide concentration (ppm)") +
   ylab("Probability of death")
