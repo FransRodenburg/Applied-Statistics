@@ -63,7 +63,7 @@ table(DF$Patient)
 
 ## Visualizing the data
 
-Measurements of the same patient belong together. To show this, we give each patient a color:
+To show which measurements belong to the same patient, we can give each patient a color:
 
 ```{r}
 cols <- viridis(12)
@@ -166,7 +166,7 @@ With `ddf = "satterthwaite"`, the $p$-values take the number of patients into ac
 summary(LMM, ddf = "satterthwaite")
 ```
 
-- **Random effects**: Patients differ with a standard deviation of $4.2$ mmHg. Within a patient, the measurements vary around the line with a standard deviation of only $0.92$ mmHg (`Residual`). This is what we saw in the plot: There are large differences between patients, but the measurements of each patient closely follow their own curve.
+- **Random effects**: Patients differ with a standard deviation of $4.2$ mmHg. Within a patient, the measurements vary around the line with a standard deviation of only $0.92$ mmHg (`Residual`). This agrees with the plot, where patients differ a lot, but the measurements of each patient closely follow their own curve.
 
 - Below the random effects, you can see that the model counts $12$ patients (`groups: Patient, 12`), not $108$ independent observations.
 
@@ -214,7 +214,7 @@ summary(LMM_slope, ddf = "satterthwaite")
 
 - The slopes differ with a standard deviation of $0.2$ mmHg, which is very small compared to the average slope of $-7.0$ mmHg. In other words, blood pressure decreases almost equally fast in every patient.
 
-- The estimated effect of time is the same, but its standard error is slightly larger ($0.10$ instead of $0.09$), and its degrees of freedom are now based on the number of patients ($11.0$), rather than the total number of observations. The conclusion does not change.
+- The estimated effect of time and the conclusion are the same, but the standard error is slightly larger ($0.10$ instead of $0.09$), and the degrees of freedom are now based on the number of patients ($11.0$), rather than the total number of observations.
 
 - In this example, the random slope made little difference, but that is not something you generally know in advance. If you expect the effect to differ between patients, include a random slope from the start, as described in the chapter on the site (see the explanation under "Both").
 
@@ -282,5 +282,3 @@ for (i in 1:12) {
 eaxis(1)
 eaxis(2)
 ```
-
-Every patient has the same curve, but at a different height. That is the random intercept.

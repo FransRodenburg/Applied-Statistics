@@ -108,8 +108,6 @@ plot(RQR)
 
 - **Residuals vs predicted**: One of the three quantile lines is marked red, suggesting a deviation from the assumed mean-variance relationship. However, with three separate tests, there is an inflated chance of a false positive, which is why there is also an overall test. That test is not significant ("Combined adjusted quantile test n.s."). Keep in mind that there are only $12$ observations.
 
-Overall, the only significant problem is overdispersion.
-
 ### How to proceed with overdispersion
 
 Overdispersion is not a problem for the estimates themselves, but the standard errors and $p$-values will be too low. A simple solution is a quasibinomial GLM, which has a separate dispersion parameter:
@@ -154,4 +152,4 @@ plot_model(GLM2, type = "pred", terms = c("H2S_concentration [0:20 by=0.5]", "se
   ylab("Probability of death")
 ```
 
-The curves are not parallel, even though the model has no interaction: The effects of concentration and sex are additive on the logit scale, not on the scale of the probability.
+The curves are not parallel, because the effects are only additive on the logit scale.

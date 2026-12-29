@@ -170,7 +170,7 @@ LM_spray <- lm(yield ~ spray, data = DF)
 Anova(LM_spray)
 ```
 
-The estimated differences between the sprays are the same (the design is balanced), but they are now nowhere near significant ($p = 0.904$). Without concentration in the model, its large effect on yield ends up in the residual variance, and the much smaller differences between sprays drown in it. This is one of the main reasons to include more than one explanatory variable in a model.
+The estimated differences between the sprays are the same (the design is balanced), but they are now nowhere near significant ($p = 0.904$). Without concentration in the model, its large effect on yield ends up in the residual variance, which makes the much smaller differences between sprays hard to detect. This is one of the main reasons to include more than one explanatory variable in a model.
 
 ### Extra: Robust standard errors
 
@@ -182,7 +182,7 @@ EMM <- emmeans(LM, specs = pairwise ~ spray, vcov = vcov)
 EMM$contrasts
 ```
 
-All the estimates are the same as before, but we now have robust standard errors, and hence, different $p$-values. The differences between spray C and the other two sprays are no longer significant ($p = 0.113$ and $p = 0.079$). Keep in mind that with only $12$ observations, robust standard errors are not very reliable either. An honest conclusion is that spray C appears to result in lower yield, but that this rests on few observations and should be confirmed in a larger experiment.
+All the estimates are the same as before, but we now have robust standard errors, and hence, different $p$-values. The differences between spray C and the other two sprays are no longer significant ($p = 0.113$ and $p = 0.079$). Keep in mind that with only $12$ observations, robust standard errors are not very reliable either. Spray C appears to result in lower yield, but this rests on few observations and should be confirmed in a larger experiment.
 
 ## Visualize the estimated relationship
 
@@ -194,5 +194,3 @@ plot_model(LM, type = "pred", terms = c("concentration", "spray")) +
   xlab("Concentration (mg/mL)") +
   ylab("Yield (kg)")
 ```
-
-The lines are parallel: The model estimates a single effect of concentration, and a constant difference between sprays. Whether the effect of concentration differs between sprays is a question for a model with interaction (next chapter).

@@ -175,5 +175,3 @@ plot_model(LM, type = "pred", terms = c("dose [0.5:2 by=0.05]", "supp")) +
   xlab("Dose of vitamin C (mg/day)") +
   ylab("Odontoblast length")
 ```
-
-The lines converge: Orange juice works better at low doses, but at $2$ mg/day, the supplements hardly differ.

@@ -141,7 +141,7 @@ EMM <- emmeans(LM_without10, specs = pairwise ~ spray)
 EMM$contrasts
 ```
 
-Without observation 10, all three sprays differ significantly. So the near-outlier does not create the differences we found; if anything, it makes them harder to detect. Only leave out an observation from your final analysis if you have reason to believe it is an error (e.g., a measurement or data entry error).
+Without observation 10, all three sprays differ significantly, so the potential outlier does not push the results towards significance. Only leave out an observation from your final analysis if you have reason to believe it is an error (e.g., a measurement or data entry error).
 
 ## Visualize the estimated relationship
 

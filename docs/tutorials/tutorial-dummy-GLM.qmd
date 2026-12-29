@@ -115,8 +115,6 @@ None of the tests reveal issues:
 
     -   **Top part**: This is the combined test for all three lines. No problems were detected.
 
-Overall, no problems with the model assumptions were detected.
-
 You can also run the dispersion test separately:
 
 ```{r}
@@ -131,7 +129,7 @@ Our actual observations (red) result in a dispersion parameter slightly lower th
 summary(GLM)
 ```
 
--   Area A is not shown in the regression table. This means A is reference group in the intercept: Area A has an estimated rate of $e^{2.4277}\approx 11$ sharks on average.
+-   Area A is not shown in the regression table. This means A is the reference group in the intercept: Area A has an estimated rate of $e^{2.4277}\approx 11$ sharks on average.
 
 -   The second coefficient shows the difference for area B: This area has an estimated rate of $e^{2.4277 -1.0415} \approx 4$ sharks on average. This difference is significant ($p = 0.00192$).
 

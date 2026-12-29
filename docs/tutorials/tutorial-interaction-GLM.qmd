@@ -101,7 +101,7 @@ Since we only have two categories for the categorical variable, we can get all t
 summary(GLM)
 ```
 
--   Women are not shown in the regression table. This means this is reference group in the intercept: At a theoretical age of $0$, women smoke with an estimated probability of $\frac{1}{1 + e^{4.009476}} \approx 1.8\%$.
+-   Women are not shown in the regression table. This means this is the reference group in the intercept: At a theoretical age of $0$, women smoke with an estimated probability of $\frac{1}{1 + e^{4.009476}} \approx 1.8\%$.
 
 -   The second coefficient shows the effect of age: For example, at an age of $20$, women have an estimated probability of $\frac{1}{1 + e^{-(-4.009476 + 20 \times 0.044102)}} \approx 4.2\%$. This effect is significant ($p < 2 \cdot 10^{-16}$).
 
