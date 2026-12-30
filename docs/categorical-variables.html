@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-af0746434487b290785eacc1df6b2104.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-c57f728d9fb54d2a28071bcffb37b43a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
@@ -1299,25 +1299,8 @@ groupC      0.5016196  0.4169846  1.202969 2.357259e-01</code></pre>
 </style>
 <script>
 // Dark mode (darkmode/darkmode.md, Phase 2): a Light / Dark / System menu in place of
-// Quarto's two-state toggle (D5), and webR editors that follow dark mode on page load.
+// Quarto's two-state toggle (D5).
 (function () {
-  // webR editors are created light and switch only when the body class changes, so on a
-  // page that loads in dark mode they would stay light. Set the dark editor theme after
-  // each editor is created. (The extension's updateMonacoEditorTheme() lives in a module
-  // script and cannot be called from here; Monaco's theme applies to all editors.)
-  if (document.getElementById("qwebr-monaco-editor-init")) {
-    var t = 0;
-    var id = setInterval(function () {
-      var me = window.monaco && window.monaco.editor;
-      if (!me && ++t < 480) return;
-      clearInterval(id);
-      if (!me) return;
-      var fix = function () { if (document.body.classList.contains("quarto-dark")) me.setTheme("vs-dark"); };
-      me.onDidCreateEditor(function () { setTimeout(fix, 0); });
-      fix();
-    }, 250);
-  }
-
   // Menu. Uses the storage key, its values "default" (light) and "alternate" (dark), and two
   // names from Quarto's page template (quarto-html-before-body.ejs, Quarto 1.7.32):
   // toggleColorMode and localAlternateSentinel. Without them, the built-in toggle stays.

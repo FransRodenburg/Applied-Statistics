@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-af0746434487b290785eacc1df6b2104.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-c57f728d9fb54d2a28071bcffb37b43a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -490,7 +490,7 @@ window.Quarto = {
 <!-- Lecture figures "Dependent data is everywhere" (dependence-sources-01 to 04.png) would fit here. -->
 <p>A mixed model serves three purposes:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Fair standard errors</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Efficiency</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Generalization</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Valid inference</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Efficiency</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Generalization</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>A drug is compared with a placebo in 12 patients, 6 per treatment, and blood pressure is measured 9 times in each patient. That gives 108 measurements, but the treatment was assigned only 12 times. A model that treats the 108 measurements as independent pretends to have more replicates than it has (pseudoreplication): Its standard errors are too small, so its <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> will be biased towards significance (see <a href="./hypothesis-testing.html#error-rates">error rates</a>). A mixed model bases its standard errors on the appropriate number of (independent) replicates.</p>
@@ -512,7 +512,7 @@ window.Quarto = {
 </ol>
 <!-- Chapters 8 and 9, restore the links above: [Nested & Crossed Effects](#multi-group) and [GLMM](#glmm), without 'in preparation' -->
 <p>Random effects can also be added to a GLM, which is then called a <strong>generalized linear mixed model</strong> (GLMM). Due to various practical and conceptual complexities, this combination is introduced last.</p>
-<p>To get started, read the <a href="./LMM.html#summary-one-group">summary on the random intercept and slope</a>.</p>
+<p>To get started, read the <a href="./LMM.html#summary-LMM">summary on the random intercept and slope</a>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -532,8 +532,8 @@ window.Quarto = {
 <li>Usually, we divide the topics as follows:
 <ul>
 <li>Bachelor course: no mixed models on the exam</li>
-<li>Basic Statistics for Master Students: <a href="./LMM.html#random-intercept-only">random intercept</a></li>
-<li>Advanced Statistics: <a href="./LMM.html#random-slope-only">random slopes</a>, nested and crossed effects, and generalized linear mixed models in more detail <!-- Chapters 8 and 9, restore the links above: (#multi-group) and (#glmm) --></li>
+<li>Basic Statistics for Master Students: <a href="./LMM.html#LMM-random-intercept">random intercept</a></li>
+<li>Advanced Statistics: <a href="./LMM.html#LMM-random-slope">random slopes</a>, nested and crossed effects, and generalized linear mixed models in more detail <!-- Chapters 8 and 9, restore the links above: (#multi-group) and (#glmm) --></li>
 </ul></li>
 </ul>
 </div>
@@ -549,25 +549,8 @@ window.Quarto = {
 </style>
 <script>
 // Dark mode (darkmode/darkmode.md, Phase 2): a Light / Dark / System menu in place of
-// Quarto's two-state toggle (D5), and webR editors that follow dark mode on page load.
+// Quarto's two-state toggle (D5).
 (function () {
-  // webR editors are created light and switch only when the body class changes, so on a
-  // page that loads in dark mode they would stay light. Set the dark editor theme after
-  // each editor is created. (The extension's updateMonacoEditorTheme() lives in a module
-  // script and cannot be called from here; Monaco's theme applies to all editors.)
-  if (document.getElementById("qwebr-monaco-editor-init")) {
-    var t = 0;
-    var id = setInterval(function () {
-      var me = window.monaco && window.monaco.editor;
-      if (!me && ++t < 480) return;
-      clearInterval(id);
-      if (!me) return;
-      var fix = function () { if (document.body.classList.contains("quarto-dark")) me.setTheme("vs-dark"); };
-      me.onDidCreateEditor(function () { setTimeout(fix, 0); });
-      fix();
-    }, 250);
-  }
-
   // Menu. Uses the storage key, its values "default" (light) and "alternate" (dark), and two
   // names from Quarto's page template (quarto-html-before-body.ejs, Quarto 1.7.32):
   // toggleColorMode and localAlternateSentinel. Without them, the built-in toggle stays.

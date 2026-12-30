@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-af0746434487b290785eacc1df6b2104.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-c57f728d9fb54d2a28071bcffb37b43a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-4cb7ba66d06975e198ad10b1120617b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
@@ -500,12 +500,12 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#summary-one-group" id="toc-summary-one-group" class="nav-link active" data-scroll-target="#summary-one-group"><span class="header-section-number">7.1</span> Summary</a></li>
-  <li><a href="#quiz-one-group" id="toc-quiz-one-group" class="nav-link" data-scroll-target="#quiz-one-group"><span class="header-section-number">7.2</span> Quiz</a>
+  <li><a href="#summary-LMM" id="toc-summary-LMM" class="nav-link active" data-scroll-target="#summary-LMM"><span class="header-section-number">7.1</span> Summary</a></li>
+  <li><a href="#quiz-LMM" id="toc-quiz-LMM" class="nav-link" data-scroll-target="#quiz-LMM"><span class="header-section-number">7.2</span> Quiz</a>
   <ul class="collapse">
   <li><a href="#interactive-apps" id="toc-interactive-apps" class="nav-link" data-scroll-target="#interactive-apps">Interactive apps</a></li>
   </ul></li>
-  <li><a href="#apply-one-group" id="toc-apply-one-group" class="nav-link" data-scroll-target="#apply-one-group"><span class="header-section-number">7.3</span> Apply your knowledge</a></li>
+  <li><a href="#apply-LMM" id="toc-apply-LMM" class="nav-link" data-scroll-target="#apply-LMM"><span class="header-section-number">7.3</span> Apply your knowledge</a></li>
   </ul>
 </nav>
     </div>
@@ -515,7 +515,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mixed-models.html"><span class="text-33a02c"><i class="fas fa-sitemap"></i></span> Mixed Models</a></li><li class="breadcrumb-item"><a href="./LMM.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="one-group" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></span></h1>
+<h1 class="title"><span id="LMM" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Random Intercept &amp; Slope</span></span></h1>
 </div>
 
 
@@ -534,15 +534,15 @@ window.Quarto = {
 
 <p><small><i>Mixed models for observations grouped by one variable, such as the patient.</i></small></p>
 <hr>
-<p>To focus on the concept of random effects, only normal examples are shown.</p>
+<p>Go through the explanations in the <a href="#summary-LMM">summary</a> and test your knowledge through the <a href="#quiz-LMM">quiz</a> questions. Then, <a href="#apply-LMM">apply your knowledge</a>, by performing a complete analysis. To focus on the concept of random effects, only normal examples are shown. A later chapter will show how to combine mixed models with GLMs.</p>
 <!-- Chapters 8 and 9, restore at the end of the line above: For counts and binary outcomes, see [generalized linear mixed models (GLMM)](#glmm). -->
-<section id="summary-one-group" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="summary-one-group"><span class="header-section-number">7.1</span> Summary</h2>
+<section id="summary-LMM" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="summary-LMM"><span class="header-section-number">7.1</span> Summary</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">Random intercept</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">Random slope</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">Both</a></li></ul>
 <div class="tab-content">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
-<span id="random-intercept-only" class="tab-anchor"></span>
+<span id="LMM-random-intercept" class="tab-anchor"></span>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-ri" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Blood pressure decreases steadily in every patient. Each patient has a thin grey line through their points; the lines are parallel, but start at different heights. A blue line runs through the middle.">
@@ -732,7 +732,7 @@ week          -2.780      0.061 -45.580 94.97   &lt;2e-16 ***
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<p><small><span class="text-grey"><code>REML = TRUE</code> estimates <span class="math inline">\(\sigma_\upsilon\)</span> with less bias than the default, especially with few groups. With <code>ddf = "satterthwaite"</code>, the <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> take the number of groups into account (<a href="#mixed-p-values">see below</a>).</span></small></p>
+<p><small><span class="text-grey"><code>REML = TRUE</code> estimates <span class="math inline">\(\sigma_\upsilon\)</span> with less bias than the default, especially with few groups. With <code>ddf = "satterthwaite"</code>, the <span class="text-nowrap"><span class="math inline">\(p\)</span>-values</span> take the number of groups into account (<a href="#LMM-p-values">see below</a>).</span></small></p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
@@ -753,7 +753,7 @@ Group Var   13.571    3.816                                  </code></pre>
 </div>
 <ul>
 <li><strong>Random effects:</strong> Patients differ with a standard deviation of 3.7 mmHg (<code>Std.Dev.</code> of <code>patient</code>, <span class="text-nowrap"><span class="math inline">\(\hat{\sigma}_\upsilon\)</span>),</span> more than the measurements within a patient (<code>Residual</code>, 1.6 mmHg). The line <code>groups: patient, 12</code> shows that the model counts 12 patients, not 108 independent observations.</li>
-<li><strong>Fixed effects:</strong> At the start (week 0), an average patient has a systolic blood pressure of 150.9 mmHg. It decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p &lt; 2.22 \times 10^{-16}\)</span>).</span> The model assumes the same decrease in every patient. A <a href="#random-both">random slope</a> drops that assumption, which makes a difference for these data.</li>
+<li><strong>Fixed effects:</strong> At the start (week 0), an average patient has a systolic blood pressure of 150.9 mmHg. It decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p &lt; 2.22 \times 10^{-16}\)</span>).</span> The model assumes the same decrease in every patient. A <a href="#LMM-random-both">random slope</a> drops that assumption, which makes a difference for these data.</li>
 <li><strong>Degrees of freedom</strong> (<code>ddf</code>): The intercept has 12.2, about as many as there are patients (12), because the starting level differs between patients. The effect of time has 95, almost as many as there are measurements (108), because time changes within each patient.</li>
 </ul>
 <details>
@@ -775,7 +775,7 @@ What if the treatment differs between patients?
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Correct: patient as a random effect</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">glmmTMB</span>(bp <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient), trial, <span class="at">REML =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><small><span class="text-grey">For the second model, <code>lm</code> reports <code>NA</code> for one of the patients, because it cannot estimate every coefficient. For the mixed model, the table below uses <code>summary(model, ddf = "satterthwaite")</code> (<a href="#mixed-p-values">see below</a>).</span></small></p>
+<p><small><span class="text-grey">For the second model, <code>lm</code> reports <code>NA</code> for one of the patients, because it cannot estimate every coefficient. For the mixed model, the table below uses <code>summary(model, ddf = "satterthwaite")</code> (<a href="#LMM-p-values">see below</a>).</span></small></p>
 </div>
 <div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <div class="cell">
@@ -786,7 +786,7 @@ What if the treatment differs between patients?
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Correct: patient as a random effect</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>smf.mixedlm(<span class="st">"bp ~ treatment"</span>, trial, groups<span class="op">=</span>trial[<span class="st">"patient"</span>]).fit()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><small><span class="text-grey">For the second model, <code>ols</code> cannot estimate every coefficient either, but only mentions this in a note at the bottom of the <code>summary()</code>. Its effect of the drug differs from the table below, but is just as meaningless. <code>mixedlm</code> uses a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test,</span> which gives <span class="math inline">\(p = 0.207\)</span> for the mixed model instead of the <span class="math inline">\(p = 0.235\)</span> in the table (<a href="#mixed-p-values">see below</a>).</span></small></p>
+<p><small><span class="text-grey">For the second model, <code>ols</code> cannot estimate every coefficient either, but only mentions this in a note at the bottom of the <code>summary()</code>. Its effect of the drug differs from the table below, but is just as meaningless. <code>mixedlm</code> uses a <span class="text-nowrap"><span class="math inline">\(z\)</span>-test,</span> which gives <span class="math inline">\(p = 0.207\)</span> for the mixed model instead of the <span class="math inline">\(p = 0.235\)</span> in the table (<a href="#LMM-p-values">see below</a>).</span></small></p>
 </div>
 </div>
 </div>
@@ -831,7 +831,7 @@ What if the treatment differs between patients?
 </div>
 </div>
 <div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
-<span id="random-slope-only" class="tab-anchor"></span>
+<span id="LMM-random-slope" class="tab-anchor"></span>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-rs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. All thin grey lines start at the same point, about 151 mmHg, and fan out over time, but the points of the patients at week 0 are spread between about 143 and 160 mmHg. A blue line runs through the middle.">
@@ -877,7 +877,7 @@ Figure&nbsp;7.2: The same data as for the random intercept. Grey lines: each pat
 </div>
 </div>
 </div>
-<p><small><span class="text-grey">Use this model only if all groups start at (roughly) the same point, and otherwise include <a href="#random-both">both</a>.</span></small></p>
+<p><small><span class="text-grey">Use this model only if all groups start at (roughly) the same point, and otherwise include <a href="#LMM-random-both">both</a>.</span></small></p>
 <div class="accordion-callouts">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
@@ -909,7 +909,7 @@ Figure&nbsp;7.2: The same data as for the random intercept. Grey lines: each pat
 <p>How much the groups differ in slope.</p>
 </dd>
 </dl>
-<p>The other symbols are the same as for a <a href="#random-intercept-only">random intercept</a>.</p>
+<p>The other symbols are the same as for a <a href="#LMM-random-intercept">random intercept</a>.</p>
 </div>
 </div>
 </div>
@@ -1022,9 +1022,9 @@ week Var     0.244    0.041                                  </code></pre>
 </div>
 </div>
 <ul>
-<li><strong>Random effects:</strong> The slopes of the patients differ with a standard deviation of 0.5 mmHg per week (<code>week</code>). The residual standard deviation is 3.2 mmHg (<code>Residual</code>), compared to 0.9 mmHg in the model with <a href="#random-both">both</a>. Without a random intercept, the differences between patients at the start end up in the residuals.</li>
+<li><strong>Random effects:</strong> The slopes of the patients differ with a standard deviation of 0.5 mmHg per week (<code>week</code>). The residual standard deviation is 3.2 mmHg (<code>Residual</code>), compared to 0.9 mmHg in the model with <a href="#LMM-random-both">both</a>. Without a random intercept, the differences between patients at the start end up in the residuals.</li>
 <li><strong>Fixed effects:</strong> The model assumes that every patient starts at 150.9 mmHg. In an average patient, blood pressure decreases by 2.8 mmHg per week <span class="text-nowrap">(<span class="math inline">\(p = 8.12 \times 10^{-13}\)</span>).</span></li>
-<li><strong>Degrees of freedom</strong> (<code>ddf</code>): The effect of time has 21.4, much closer to the number of patients (12) than to the number of measurements (108), because the decrease differs between patients. The intercept has 95, almost as many as there are measurements (108), because the model assumes that it is the same in every patient. These patients do differ at the start, so the standard error of the intercept is too small (0.57 instead of 1.61 with <a href="#random-both">both</a>).</li>
+<li><strong>Degrees of freedom</strong> (<code>ddf</code>): The effect of time has 21.4, much closer to the number of patients (12) than to the number of measurements (108), because the decrease differs between patients. The intercept has 95, almost as many as there are measurements (108), because the model assumes that it is the same in every patient. These patients do differ at the start, so the standard error of the intercept is too small (0.57 instead of 1.61 with <a href="#LMM-random-both">both</a>).</li>
 </ul>
 </div>
 </div>
@@ -1032,7 +1032,7 @@ week Var     0.244    0.041                                  </code></pre>
 </div>
 </div>
 <div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
-<span id="random-both" class="tab-anchor"></span>
+<span id="LMM-random-both" class="tab-anchor"></span>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-rb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Systolic blood pressure (mmHg) against time (weeks 0 to 8) for 12 patients, in black. Each patient has a thin grey line through their points; the lines start at different heights and fall at different rates, and lines that start higher tend to fall faster. A blue line runs through the middle.">
@@ -1105,7 +1105,7 @@ Figure&nbsp;7.3: The same data as for the random intercept. Grey lines: each pat
 <p>How much the groups differ in intercept and in slope.<br><small><span class="text-grey">The model also estimates the correlation between the two. If it is negative, groups with a high intercept tend to have a lower slope.</span></small></p>
 </dd>
 </dl>
-<p>The other symbols are the same as for a <a href="#random-intercept-only">random intercept</a>.</p>
+<p>The other symbols are the same as for a <a href="#LMM-random-intercept">random intercept</a>.</p>
 </div>
 </div>
 </div>
@@ -1257,7 +1257,7 @@ week Var            0.272    0.146                                  </code></pre
 </div>
 </div>
 </div>
-<div id="mixed-p-values" class="callout callout-style-default callout-important callout-titled">
+<div id="LMM-p-values" class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1281,8 +1281,8 @@ week Var            0.272    0.146                                  </code></pre
 </div>
 </div>
 </section>
-<section id="quiz-one-group" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="quiz-one-group"><span class="header-section-number">7.2</span> Quiz</h2>
+<section id="quiz-LMM" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="quiz-LMM"><span class="header-section-number">7.2</span> Quiz</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href="">Question 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href="">Answer</a></li></ul>
 <div class="tab-content">
@@ -1399,8 +1399,8 @@ week Var            0.272    0.146                                  </code></pre
 <p><small><span class="text-grey">Both apps run in your browser. The first time, your browser downloads about 50 MB, which can take a minute or more.</span></small></p>
 </section>
 </section>
-<section id="apply-one-group" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="apply-one-group"><span class="header-section-number">7.3</span> Apply your knowledge</h2>
+<section id="apply-LMM" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="apply-LMM"><span class="header-section-number">7.3</span> Apply your knowledge</h2>
 <p>Now analyze a dataset yourself. Start with the worked example, then do the exercise:</p>
 <div class="lang-main">
 <div class="tabset-margin-container"></div><div class="panel-tabset show-tabs" data-group="r-python">
@@ -1469,25 +1469,8 @@ week Var            0.272    0.146                                  </code></pre
 </style>
 <script>
 // Dark mode (darkmode/darkmode.md, Phase 2): a Light / Dark / System menu in place of
-// Quarto's two-state toggle (D5), and webR editors that follow dark mode on page load.
+// Quarto's two-state toggle (D5).
 (function () {
-  // webR editors are created light and switch only when the body class changes, so on a
-  // page that loads in dark mode they would stay light. Set the dark editor theme after
-  // each editor is created. (The extension's updateMonacoEditorTheme() lives in a module
-  // script and cannot be called from here; Monaco's theme applies to all editors.)
-  if (document.getElementById("qwebr-monaco-editor-init")) {
-    var t = 0;
-    var id = setInterval(function () {
-      var me = window.monaco && window.monaco.editor;
-      if (!me && ++t < 480) return;
-      clearInterval(id);
-      if (!me) return;
-      var fix = function () { if (document.body.classList.contains("quarto-dark")) me.setTheme("vs-dark"); };
-      me.onDidCreateEditor(function () { setTimeout(fix, 0); });
-      fix();
-    }, 250);
-  }
-
   // Menu. Uses the storage key, its values "default" (light) and "alternate" (dark), and two
   // names from Quarto's page template (quarto-html-before-body.ejs, Quarto 1.7.32):
   // toggleColorMode and localAlternateSentinel. Without them, the built-in toggle stays.
